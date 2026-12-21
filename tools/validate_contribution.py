@@ -151,7 +151,12 @@ def check_activity(rec, r, topics, path, known):
                 continue
             if c.get('role') not in ('primary', 'supporting'):
                 r.bad(f'concepts[{i}].role', 'should be "primary" or "supporting".')
-            check_topic(r, f'concepts[{i}].id', c.get('id'), topics, c.get('nameAtPin'))
+            if not isinstance(c.get('nameAtPin'), str) or not c['nameAtPin']:
+                hint = f" It is {topics[c['id']]['name']!r}." if c.get('id') in topics else ''
+                r.bad(f'concepts[{i}].nameAtPin', 'is missing. Copy the topic name so readers can check the ID.' + hint)
+                check_topic(r, f'concepts[{i}].id', c.get('id'), topics)
+            else:
+                check_topic(r, f'concepts[{i}].id', c.get('id'), topics, c['nameAtPin'])
     g = need(rec, r, 'graph', dict, hint='Add {"revision": "<graph version or commit>"}.')
     if g is not None and not g.get('revision'):
         r.bad('graph.revision', 'is missing. Give the graph version (see RELEASE-MANIFEST.json) or commit you checked the IDs against.')

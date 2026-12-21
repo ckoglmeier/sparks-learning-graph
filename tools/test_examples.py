@@ -83,6 +83,7 @@ class Validator(unittest.TestCase):
             'personal data': (lambda r: r.__setitem__('results', [{'name': 'Sam', 'score': 4}]), 'results'),
             'email': (lambda r: r['provenance'].__setitem__('author', 'pat@example.org'), 'provenance.author'),
             'bad id format': (lambda r: r.__setitem__('id', 'ex1'), 'id'),
+            'missing topic name': (lambda r: r['concepts'][0].__setitem__('nameAtPin', None), 'concepts[0].nameAtPin'),
         }
         with tempfile.TemporaryDirectory() as d:
             for name, (mutate, field) in cases.items():
