@@ -10,7 +10,7 @@ Built on **[Marble Skill Taxonomy](https://github.com/withmarbleapp/os-taxonomy)
 
 **Try it offline:** open `explorer/index.html` to search every topic and print a teaching guide. Developers: `python3 examples/quickstart.py "Why do boats float?"` or `node examples/quickstart.mjs`, an [embeddable explorer](examples/embed.html) and a [one-file activity format with a checker](examples/README.md).
 
-The `main` branch contains this 1,928-topic update. The tagged **v0.1.0-rc.1** download contains the earlier 1,922-topic version. Clone `main` for the latest data.
+This is release candidate **0.1.0-rc.2** (1,928 topics). The published **v0.1.0-rc.1** download contains the earlier 1,922-topic version. See the [changelog](CHANGELOG.md) for what changed and [validation](docs/validation.md) for how it was checked.
 
 ## See the connections
 

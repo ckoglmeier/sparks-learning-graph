@@ -57,4 +57,29 @@ class InventoryMutations(unittest.TestCase):
             root=pathlib.Path(d);(root/'paths.json').write_text('{}')
             with self.assertRaisesRegex(ValueError,'Product-only'):check_boundary(root)
 
+
+class Archive(unittest.TestCase):
+    def test_prefix_and_dates_come_from_the_manifest(self):
+        import zipfile
+        from build_archive import build,release_info
+        manifest,prefix,stamp=release_info(ROOT)
+        self.assertEqual(prefix,'sparks-learning-graph-'+manifest['version'])
+        self.assertNotIn('rc.1',prefix)
+        with tempfile.TemporaryDirectory() as d:
+            a,b=pathlib.Path(d)/'a.zip',pathlib.Path(d)/'b.zip'
+            build(a);build(b)
+            self.assertEqual(a.read_bytes(),b.read_bytes(),'two builds must be byte-identical')
+            with zipfile.ZipFile(a) as z:
+                infos=z.infolist()
+                self.assertTrue(all(i.filename.startswith(prefix+'/') for i in infos))
+                self.assertEqual({i.date_time for i in infos},{stamp})
+                self.assertEqual(len(infos),len(manifest['files'])+1)
+    def test_bad_version_or_date_is_refused(self):
+        from build_archive import release_info
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            for bad,msg in [({'version':'rc2','preparedAt':'2026-12-21'},'semantic version'),({'version':'1.0.0','preparedAt':'soon'},'')]:
+                (root/'RELEASE-MANIFEST.json').write_text(json.dumps(dict(bad,files=[])))
+                with self.assertRaisesRegex(ValueError,msg):release_info(root)
+
 if __name__=='__main__':unittest.main()

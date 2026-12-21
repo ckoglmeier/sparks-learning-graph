@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased — candidate, 21 December 2026
+## 0.1.0-rc.2 — candidate prepared 21 December 2026 (not yet published)
 
 - Added one concept and teaching record: planning a limited energy supply with a reserve (`mt_e7179efcfaac8fe2`), with seven proposed prerequisite links (two required, five helpful) recorded for review in `extensions/sparks/connection-review.json`. One previously unconnected topic, energy resources and limited supplies, is now linked as helpful background.
 - Added one activity, “Known spot or moving target”, to the Sparks record for sensing and acting in physical control systems.
-- Added an offline explorer toolkit (`explorer/`): search across every topic, including unconnected ones, and a printable teaching guide for each topic, with matching JavaScript and Python helpers.
+- Added an offline explorer toolkit (`explorer/`): search across every topic, including unconnected ones, and a printable teaching guide for each topic, with matching JavaScript and Python helpers. Topics with no recorded next step suggest related ideas that build on the same background. Hosts can embed the explorer (`examples/embed.html`) and add their own content to each guide (`onGuide`).
+- Added offline Python and JavaScript quick starts with expected output, a one-file activity format (`schema/sparks-activity-1.schema.json`) with a fictional example, contribution templates and `tools/validate_contribution.py`, which checks one activity, explanation, misconception or connection change and says how to fix each problem.
+- Archives now take their folder name and file dates from the release manifest instead of a fixed `0.1.0-rc.1` prefix.
 - Totals: 1,928 topics, 4,053 connections, 1,928 teaching records and 16 Sparks concepts. Original Marble topic and teaching claims and inherited connections are unchanged.
 
 ## Repository update — 24 November 2026
