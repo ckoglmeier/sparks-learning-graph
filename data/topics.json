@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "topicCount": 1927,
+  "topicCount": 1928,
   "topics": [
     {
       "id": "mt__p5n8z5soJ",
@@ -48756,6 +48756,25 @@
         "Apply the same correspondences to unfamiliar explicitly labelled practice strings and explain which changed printed unit changed the pronunciation."
       ],
       "assessmentPrompt": "After learning French m, p, a, i, u and ou, can {{name}} read fresh practice syllables such as mou and mu, then combine the same units in a new practice string without hearing it first?",
+      "standards": []
+    },
+    {
+      "id": "mt_e7179efcfaac8fe2",
+      "type": "CONCEPTUAL",
+      "subject": "Science",
+      "domain": "Energy",
+      "name": "Planning a limited energy supply with a reserve",
+      "description": "Given a stated energy capacity, supplied costs for each part of a job and a minimum reserve, choose a plan that sets aside a required later step, such as the trip back, and the reserve before spending on optional work. Explain the trade-off, show why finishing the job with less than the reserve still misses the requirement, and revise the plan before setting out when one cost or condition changes. Costs are supplied teaching values or a simple gauge, not measurements of real devices; energy units, power ratings and efficiency are not required.",
+      "ageRangeStart": 8,
+      "ageRangeEnd": 12,
+      "centrality": null,
+      "evidence": [
+        "Using supplied costs, set aside the return step and the stated reserve first, then show which optional actions still fit (for example, ten tokens: out 2, job 3, back 3, two spare).",
+        "When one cost rises (the way back now costs 4), find that the old plan leaves less than the reserve and choose a specific change before setting out, such as a nearer site or a smaller job, giving the reason.",
+        "Distinguish finishing the job from meeting the requirement: explain why a trip that gets home with one token left fails a two-token reserve, and why spending the reserve on extra work is not an acceptable fix.",
+        "Apply the same planning to a different machine or constraint, such as a torch that must light the way back, and say which numbers are supplied teaching costs rather than measured values."
+      ],
+      "assessmentPrompt": "With ten energy tokens, where going out costs 2, the job costs 3 and coming back costs 3, can {{name}} plan to keep 2 spare, and then change the plan before setting out when the way back starts costing 4?",
       "standards": []
     }
   ]

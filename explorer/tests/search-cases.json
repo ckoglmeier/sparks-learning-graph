@@ -5,7 +5,7 @@
     {"query": "buoyancy", "first": "mt_0124c7499b7c49de", "why": "Buoyancy used to return flight alone."},
     {"query": "floating", "top": ["mt_0df627589564d732", "mt_0124c7499b7c49de"], "why": "Both floating topics come first, the earlier idea first."},
     {"query": "Change only the shape", "first": "mt_0df627589564d732", "notAmbiguous": true, "why": "An exact activity title finds its topic."},
-    {"query": "Energy resources and limited supplies", "first": "mt_v8gu9eSaEg", "connected": false, "why": "A topic with no connections is still found by its exact title."},
+    {"query": "Energy resources and limited supplies", "first": "mt_v8gu9eSaEg", "connected": true, "why": "Unconnected before S119; it is now helpful background for planning an energy reserve and still found by its exact title."},
     {"query": "feedback", "first": "mt_84988393c9e342de"},
     {"query": "fair test", "first": "mt_qgb76wHN2X"},
     {"query": "tipping", "first": "mt_9401faebe1804335"},
@@ -17,6 +17,10 @@
     {"query": "boyancy", "empty": true, "suggestion": "buoyancy", "why": "A misspelling offers a correction instead of a dead end."},
     {"query": "why", "empty": true, "noteIncludes": "very common"},
     {"query": "", "empty": true},
-    {"query": "floating", "subject": "Mathematics", "age": 5, "empty": true, "noteIncludes": "filters"}
+    {"query": "floating", "subject": "Mathematics", "age": 5, "empty": true, "noteIncludes": "filters"},
+    {"query": "Economic sectors and activities", "first": "mt_ugSofLX87k", "connected": false},
+    {"query": "enough to get home", "first": "mt_e7179efcfaac8fe2"},
+    {"query": "energy reserve", "first": "mt_e7179efcfaac8fe2"},
+    {"query": "Planning a limited energy supply with a reserve", "first": "mt_e7179efcfaac8fe2"}
   ]
 }

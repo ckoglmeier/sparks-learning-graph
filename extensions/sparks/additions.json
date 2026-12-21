@@ -16,7 +16,8 @@
     "extension_2": "mt_db167f7896547ea5",
     "extension_3": "mt_bebacc3f78c4a751",
     "extension_4": "mt_40f6101fa9192fe4",
-    "extension_5": "mt_884733f0dd1c4413"
+    "extension_5": "mt_884733f0dd1c4413",
+    "energy_reserve": "mt_e7179efcfaac8fe2"
   },
   "topics": [
     {
@@ -290,6 +291,25 @@
       ],
       "assessmentPrompt": "After learning French m, p, a, i, u and ou, can {{name}} read fresh practice syllables such as mou and mu, then combine the same units in a new practice string without hearing it first?",
       "standards": []
+    },
+    {
+      "id": "mt_e7179efcfaac8fe2",
+      "type": "CONCEPTUAL",
+      "subject": "Science",
+      "domain": "Energy",
+      "name": "Planning a limited energy supply with a reserve",
+      "description": "Given a stated energy capacity, supplied costs for each part of a job and a minimum reserve, choose a plan that sets aside a required later step, such as the trip back, and the reserve before spending on optional work. Explain the trade-off, show why finishing the job with less than the reserve still misses the requirement, and revise the plan before setting out when one cost or condition changes. Costs are supplied teaching values or a simple gauge, not measurements of real devices; energy units, power ratings and efficiency are not required.",
+      "ageRangeStart": 8,
+      "ageRangeEnd": 12,
+      "centrality": null,
+      "evidence": [
+        "Using supplied costs, set aside the return step and the stated reserve first, then show which optional actions still fit (for example, ten tokens: out 2, job 3, back 3, two spare).",
+        "When one cost rises (the way back now costs 4), find that the old plan leaves less than the reserve and choose a specific change before setting out, such as a nearer site or a smaller job, giving the reason.",
+        "Distinguish finishing the job from meeting the requirement: explain why a trip that gets home with one token left fails a two-token reserve, and why spending the reserve on extra work is not an acceptable fix.",
+        "Apply the same planning to a different machine or constraint, such as a torch that must light the way back, and say which numbers are supplied teaching costs rather than measured values."
+      ],
+      "assessmentPrompt": "With ten energy tokens, where going out costs 2, the job costs 3 and coming back costs 3, can {{name}} plan to keep 2 spare, and then change the plan before setting out when the way back starts costing 4?",
+      "standards": []
     }
   ],
   "dependencies": [
@@ -556,6 +576,48 @@
       "prerequisiteId": "mt_DA7-JYRvtP",
       "strength": "soft",
       "reason": "Experience of a complete circuit helps interpret a panel powering an unchanged load."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_zuKAX6lcYR",
+      "strength": "hard",
+      "reason": "Taking tokens away from a fixed supply and finding what is left is the arithmetic every plan depends on."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_akBotspaf2",
+      "strength": "hard",
+      "reason": "Treating the tokens as energy stored in a battery and used by motors and lamps needs the idea of stored and transferred energy."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_v8gu9eSaEg",
+      "strength": "soft",
+      "reason": "A declared supply that goes down with each use, with no free refill, is the same stock model at a simpler scale."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_X_aDUBh-HF",
+      "strength": "soft",
+      "reason": "Knowing that a battery transfers energy to a motor or lamp helps explain why each action draws on the same store."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_Qzbh-_v0Gq",
+      "strength": "soft",
+      "reason": "Planning a fixed amount of pocket money across wants is a familiar version of choosing within a limit."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_AigeWFgWIo",
+      "strength": "soft",
+      "reason": "Judging a design against stated criteria supports treating the reserve as a fixed success criterion."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_CDa5AVakLE",
+      "strength": "soft",
+      "reason": "Combining several costs and comparing the total with a capacity is a two-step addition and subtraction problem."
     }
   ],
   "alignments": [
@@ -675,6 +737,14 @@
       "topicId": "mt_884733f0dd1c4413",
       "scope": "global",
       "ageRangeStart": 7,
+      "ageRangeEnd": 12,
+      "standards": [],
+      "ageOnly": true
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "scope": "global",
+      "ageRangeStart": 8,
       "ageRangeEnd": 12,
       "standards": [],
       "ageOnly": true
@@ -1371,6 +1441,24 @@
             "sourceIds": [
               "citation_f5a82418002c4659",
               "citation_4902be0548f84359"
+            ]
+          },
+          {
+            "id": "activity_55be24507f2240ca",
+            "title": "Known spot or moving target",
+            "learnerActions": [
+              "Run a fixed program, such as “drive five squares, then grab”, to a sample whose place is known. Then move the sample and run the same program again.",
+              "Compare it with a program that checks the sensor at every square before grabbing: it finds the sample in both places but takes longer.",
+              "Decide which program to use when the sample is always in the same place and which when it moves, and say what the extra checking costs."
+            ],
+            "intendedInsight": "Checking a sensor costs time or energy. It pays off when conditions change, and a fixed program can be the better choice when they are known and stay the same.",
+            "feedback": [
+              "Ask the learner to tell apart a one-off sensor trigger, a command that simply repeats, and a check whose result changes the next action.",
+              "Accept a fixed program as a valid answer for the known, unchanging case."
+            ],
+            "rationale": "Original proposed activity added 21 December 2026. It applies the cited repeated-check guidance to a cost comparison and is not an empirically validated intervention.",
+            "sourceIds": [
+              "citation_f5a82418002c4659"
             ]
           }
         ],
@@ -2897,6 +2985,193 @@
       "confidence": "medium",
       "authorship": {
         "attribution": "Sparks & Sprockets proposed addition; original AI-assisted authoring by OpenAI Codex, 24 November 2026. Built on Marble Skill Taxonomy. No Marble endorsement or learner efficacy claim."
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "namespace": "v1",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "pedagogy": {
+        "summary": "Lay physical tokens on a drawn route. Set aside the return and the spare first, then spend what remains. Change one cost and ask for a revised plan before anything runs, and keep supplied costs separate from real measurements.",
+        "bestPractices": [
+          "Ask for the plan and its reason before any run, then compare the plan with what actually happened.",
+          "Move the return and spare tokens to one side first so the reserve stays visible while the learner spends the rest.",
+          "Change only one cost at a time and ask which action to drop or which route to change, and why.",
+          "Repeat on a different machine with a different constraint so the idea is not tied to one vehicle or game."
+        ],
+        "keyRepresentations": [
+          "Token strip or route card with separate piles for out, job, back and spare.",
+          "A small before-and-after table: capacity, each cost, what is left and whether the reserve rule is met."
+        ],
+        "commonMisconceptions": [
+          "If it gets home, the plan worked.",
+          "Spend on the job first; the trip back will sort itself out.",
+          "Anything left over is wasted, so the best plan ends with nothing.",
+          "The token costs are how much energy a real rover uses."
+        ]
+      },
+      "learn": {
+        "schemaVersion": 2,
+        "summary": "Lay physical tokens on a drawn route. Set aside the return and the spare first, then spend what remains. Change one cost and ask for a revised plan before anything runs, and keep supplied costs separate from real measurements.",
+        "activities": [
+          {
+            "id": "activity_aab213a4e34722fc",
+            "title": "Ten tokens, there and back",
+            "learnerActions": [
+              "Lay out ten tokens. Before anything else, move three to a “back” pile and two to a “spare” pile.",
+              "Spend the other five: two to go out and three for the job. Check that the back and spare piles are untouched.",
+              "Now the way back is uphill and costs four. Find the token that is missing and decide what to change before setting out: a nearer site, a smaller job, or report that the trip cannot be done with two spare."
+            ],
+            "intendedInsight": "The required later step and the reserve come first; when any cost changes, the whole plan has to be checked again before setting out.",
+            "feedback": [
+              "After the change, ask the learner to point to the spare pile and say whether it still holds two.",
+              "If they take a token from the spare pile, ask what the spare is for and what would happen if the way back were harder than expected."
+            ],
+            "rationale": "Original proposed activity using supplied teaching costs. It applies the cited constraint and resource-choice principles and is not an empirically validated intervention.",
+            "sourceIds": [
+              "citation_a319fa4035bb9ad8",
+              "citation_fb3228c3fed33c6f"
+            ]
+          },
+          {
+            "id": "activity_e3b8c213081bdaa3",
+            "title": "Home with one left",
+            "learnerActions": [
+              "Read two finished trips with the rule “come back with at least two”: one gets home with two tokens and the other with one.",
+              "Decide which trip met the rule and explain why both still reached home.",
+              "Change the earlier plan of the trip that failed so it would meet the rule."
+            ],
+            "intendedInsight": "Getting home and meeting the reserve requirement are two different checks.",
+            "feedback": [
+              "Write the rule next to each result so the learner compares the result with the rule, not with getting home."
+            ],
+            "rationale": "Original proposed activity using supplied teaching costs. It applies the cited constraint and resource-choice principles and is not an empirically validated intervention.",
+            "sourceIds": [
+              "citation_fb3228c3fed33c6f",
+              "citation_02c4d7a65d1da8a3"
+            ]
+          },
+          {
+            "id": "activity_bbab2fa43805884d",
+            "title": "Same plan, different machine",
+            "learnerActions": [
+              "Plan a torch walk with eight charges. Each dark room costs one charge on the way in and one on the way back, looking at the treasure costs two, and one charge must stay spare. Two dark rooms lead to the treasure.",
+              "Move the treasure one room deeper. Before walking, decide whether the plan still keeps one spare, and what you would change if it does not.",
+              "Say which numbers were given to you and which you would have to measure on a real torch."
+            ],
+            "intendedInsight": "Reserve-first planning works on a different machine, and supplied costs are a model rather than a measurement.",
+            "feedback": [
+              "Ask the learner to compare this plan with the token trip and name what stayed the same.",
+              "Accept “this trip cannot be done safely” as a correct, reasoned answer."
+            ],
+            "rationale": "Original proposed activity using supplied teaching costs. It applies the cited constraint and resource-choice principles and is not an empirically validated intervention.",
+            "sourceIds": [
+              "citation_e4b67ac0330e4f5e",
+              "citation_fb3228c3fed33c6f"
+            ]
+          }
+        ],
+        "constraints": [
+          "Use supplied costs on cards, tokens or a gauge. Do not present them as measurements of real batteries, fuel or devices.",
+          "The claim is planning with a stated capacity and reserve. Energy units, power ratings, efficiency and charging are separate ideas.",
+          "Keep the reserve rule explicit and unchanged during a task so the result can be checked against it.",
+          "Plans are made and revised before a run; a lucky run that ends with enough left does not show the planning."
+        ],
+        "reviewNotes": [
+          "Sources support limited resources and choice, minimum success criteria and trade-offs in design, energy transfer by electric current, and a real mission that budgets energy daily. None establishes an age threshold or learner outcomes for this task.",
+          "Original authoring for the Sparks extension, 21 December 2026. Error patterns are design hypotheses; no prevalence claim is made.",
+          "Desk review only. The activities have not been tried with children.",
+          "Sources were opened on 2026-12-21 (JPL, STEM Teaching Tools) or reuse claims already recorded with verified sources elsewhere in this graph (CEE, NGSS)."
+        ]
+      },
+      "assess": {
+        "method": "two_tier",
+        "diagnosticPrompt": "A rover has 10 energy tokens. Driving out costs 2, taking a sample costs 3, driving back costs 3, and the rule is to come back with at least 2. Will this plan work? Then the way back gets steeper and costs 4. What should change before setting out, and why does getting home with 1 token left not count?",
+        "correctAnswer": "The first plan uses 2 + 3 + 3 = 8 tokens and keeps 2, so it meets the rule. With a return cost of 4 the same plan leaves only 1, which is below the stated reserve even though the rover gets home. The plan has to change before setting out, for example by choosing a nearer sample so the trip out costs less, or a smaller job. Using the reserve to pay for the steeper way back is not an acceptable fix.",
+        "whatMakesItDiscriminate": "The changed return cost separates a learner who checks the plan against the reserve rule from one who only checks whether the trip finishes. Simple addition alone gets the first part right but not the second.",
+        "errorPatterns": [
+          {
+            "id": "diagnostic_50535373db1139fc",
+            "pattern": "It got home, so it worked.",
+            "kind": "misconception",
+            "revealedBy": "Accepts the steeper-return plan because the rover still arrives, ignoring the reserve rule.",
+            "nextMove": "Put the rule card next to the result and ask whether the result meets the rule, not whether the trip ended.",
+            "distractor": null,
+            "reteachPrerequisiteId": null
+          },
+          {
+            "id": "diagnostic_6fbd4f236f0ef7d4",
+            "pattern": "Do the job first and worry about getting back later.",
+            "kind": "misconception",
+            "revealedBy": "Spends tokens on the job and extra work before setting aside the return, then runs short.",
+            "nextMove": "Have the learner move the return and spare tokens to one side before choosing anything else, then replan.",
+            "distractor": null,
+            "reteachPrerequisiteId": null
+          },
+          {
+            "id": "diagnostic_c3055750f2c8f0f7",
+            "pattern": "Leftover tokens are wasted, so use them all.",
+            "kind": "misconception",
+            "revealedBy": "Adds an optional action that eats into the spare pile because the tokens are “just sitting there”.",
+            "nextMove": "Ask what the spare is for and replay the trip with an unexpected extra cost on the way back.",
+            "distractor": null,
+            "reteachPrerequisiteId": null
+          },
+          {
+            "id": "diagnostic_63c904f0fc1e1e11",
+            "pattern": "Two and three and three is nine, so one is left.",
+            "kind": "performance",
+            "revealedBy": "Plans sensibly but miscounts the total or the remainder.",
+            "nextMove": "Do not treat this as a planning misconception. Have the learner count the tokens in each pile and check the remainder by taking them away.",
+            "distractor": null,
+            "reteachPrerequisiteId": "mt_zuKAX6lcYR"
+          }
+        ],
+        "probeDeeper": [
+          "Why might a real rover team keep a bigger reserve than the rule asks for?",
+          "If the steeper way back only happens on some days, how would you choose the reserve?",
+          "Which costs would you have to measure on a real machine before trusting a plan like this?"
+        ],
+        "responseLevels": {
+          "gap": "Checks only whether the trip finishes, or spends on the job before setting aside the return and spare.",
+          "partial": "Adds the costs correctly and keeps the reserve in the first plan but does not revise it, or revises by taking from the reserve, when the return cost changes.",
+          "full": "Keeps the return and the reserve first, explains why getting home with one token fails the rule, chooses a specific change before setting out and applies the same reasoning to a different machine."
+        },
+        "poeTask": "Predict whether the ten-token plan still keeps two spare when the way back costs four, check it with the tokens, then revise the plan and try the same reasoning on a torch walk."
+      },
+      "sources": [
+        {
+          "id": "citation_a319fa4035bb9ad8",
+          "source": "Council for Economic Education, Voluntary National Content Standards in Economics, 2nd edition (2010), Standard 1 (Scarcity)",
+          "url": "https://www.councilforeconed.org/wp-content/uploads/2012/03/voluntary-national-content-standards-2010.pdf",
+          "claim": "Productive resources are limited, so people cannot have everything they want and must choose. This supports treating a fixed supply as a choice between uses; it is economics guidance, not evidence about energy learning or this task.",
+          "verified": true
+        },
+        {
+          "id": "citation_fb3228c3fed33c6f",
+          "source": "Weaver, Tesoriero & Bell (2019), STEM Teaching Tools Practice Brief 64, step 3 prompts",
+          "url": "https://stemteachingtools.org/brief/64",
+          "claim": "Learners should help define criteria and constraints, including whether there is a minimum standard to claim success, which criteria are needs rather than wants, and what trade-offs keep a design within its constraints. This supports stating the reserve as a fixed success criterion.",
+          "verified": true
+        },
+        {
+          "id": "citation_e4b67ac0330e4f5e",
+          "source": "Next Generation Science Standards, 4-PS3-2 (nextgenscience.org)",
+          "url": "https://www.nextgenscience.org/pe/4-ps3-2-energy",
+          "claim": "Grade 4 energy ideas include energy transferred from place to place by electric currents, which can then produce motion, sound, heat or light. This supports describing a battery as a store used by motors and lamps; it does not cover budgeting and is not a formal alignment.",
+          "verified": true
+        },
+        {
+          "id": "citation_02c4d7a65d1da8a3",
+          "source": "NASA Jet Propulsion Laboratory, “10 Years Since Landing, NASA’s Curiosity Mars Rover Still Has Drive”, 5 August 2022",
+          "url": "https://www.jpl.nasa.gov/news/10-years-since-landing-nasas-curiosity-mars-rover-still-has-drive/",
+          "claim": "The Curiosity team budgets how much energy the rover uses each day and plans which activities can safely run together, because available power is slowly diminishing. This is a real-world illustration of planning within an energy budget, not teaching evidence.",
+          "verified": true
+        }
+      ],
+      "confidence": "medium",
+      "authorship": {
+        "attribution": "Sparks & Sprockets extension; original AI-assisted authoring by Claude (Anthropic), 21 December 2026. Source claims checked against the listed public pages or existing verified records in this graph. Built on Marble Skill Taxonomy; no Marble endorsement or learner efficacy claim."
       }
     }
   ]

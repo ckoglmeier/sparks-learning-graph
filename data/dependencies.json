@@ -1,7 +1,7 @@
 {
   "version": "v1",
   "note": "`topicId` depends on `prerequisiteId` (the prerequisite). Directed edges of a DAG.",
-  "edgeCount": 4046,
+  "edgeCount": 4053,
   "dependencies": [
     {
       "topicId": "mt__00ZSLnB7p",
@@ -24278,6 +24278,48 @@
       "prerequisiteId": "mt_DA7-JYRvtP",
       "strength": "soft",
       "reason": "Experience of a complete circuit helps interpret a panel powering an unchanged load."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_zuKAX6lcYR",
+      "strength": "hard",
+      "reason": "Taking tokens away from a fixed supply and finding what is left is the arithmetic every plan depends on."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_akBotspaf2",
+      "strength": "hard",
+      "reason": "Treating the tokens as energy stored in a battery and used by motors and lamps needs the idea of stored and transferred energy."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_v8gu9eSaEg",
+      "strength": "soft",
+      "reason": "A declared supply that goes down with each use, with no free refill, is the same stock model at a simpler scale."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_X_aDUBh-HF",
+      "strength": "soft",
+      "reason": "Knowing that a battery transfers energy to a motor or lamp helps explain why each action draws on the same store."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_Qzbh-_v0Gq",
+      "strength": "soft",
+      "reason": "Planning a fixed amount of pocket money across wants is a familiar version of choosing within a limit."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_AigeWFgWIo",
+      "strength": "soft",
+      "reason": "Judging a design against stated criteria supports treating the reserve as a fixed success criterion."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_CDa5AVakLE",
+      "strength": "soft",
+      "reason": "Combining several costs and comparing the total with a capacity is a two-step addition and subtraction problem."
     }
   ]
 }

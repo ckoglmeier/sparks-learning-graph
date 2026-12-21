@@ -18,7 +18,7 @@ Use the same concepts as a bridge, checking prerequisites rather than assuming m
 
 For physical computing, combine program input and decisions with repeated measurement. Have learners explain whether an output changes the measured quantity: a sensor trigger is not automatically feedback. A supplied feedback diagram does not establish circuit construction or programming competence. More advanced work may need variables, procedures, data analysis and documentation beyond this focused crosswalk.
 
-This guide does not extend the authored age ranges of the fifteen additions beyond age 12. Grades 6–8 include older learners; educators must choose appropriate depth. The broader inherited graph contains older-age material, but this is not a complete middle-school course.
+This guide does not extend the authored age ranges of the sixteen additions beyond age 12. Grades 6–8 include older learners; educators must choose appropriate depth. The broader inherited graph contains older-age material, but this is not a complete middle-school course.
 
 ## Selected standards relationships
 

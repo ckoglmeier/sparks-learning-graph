@@ -177,5 +177,25 @@
       "Do not infer comprehension, all-French reading, irregular-word spelling or pronunciation competence from written multiple-choice answers; proficient delivery/judgment is required."
     ],
     "confidence": "medium"
+  },
+  {
+    "topicId": "mt_e7179efcfaac8fe2",
+    "name": "Planning a limited energy supply with a reserve",
+    "reuseRationale": "Budgeting Pocket Money plans a fixed amount across wants, but has no mandatory later step, no minimum reserve and no revision when a cost changes; leftover money is optional. Naming types of energy and How energy travels around describe stores and transfers without allocating a finite store across tasks. Energy resources and limited supplies covers natural fuel stocks rather than planning a job. Two-step addition and subtraction supplies the arithmetic only. Judging designs against criteria evaluates finished designs but does not test keeping a reserve. The distinctive evidence is setting aside enough for a required later step and a margin, and adapting before running out.",
+    "comparedTopicIds": [
+      "mt_Qzbh-_v0Gq",
+      "mt_akBotspaf2",
+      "mt_X_aDUBh-HF",
+      "mt_v8gu9eSaEg",
+      "mt_CDa5AVakLE",
+      "mt_AigeWFgWIo",
+      "mt_r1hw-KenpK"
+    ],
+    "scopeNotes": [
+      "Costs are supplied teaching values; no claim about real battery capacity, power or efficiency.",
+      "Ages 8–12 are editorial guidance; small whole-number costs keep the arithmetic within reach.",
+      "Transfer to a second machine or constraint is part of the claim; one game or vehicle alone does not establish it."
+    ],
+    "confidence": "medium"
   }
 ]

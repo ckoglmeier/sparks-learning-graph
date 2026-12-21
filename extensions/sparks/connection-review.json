@@ -208,6 +208,69 @@
       "reason": "Experience of a complete circuit helps interpret a panel powering an unchanged load.",
       "confidence": "medium",
       "countercase": "Supplied output readings avoid requiring circuit construction; the solar claim does not certify wiring skill."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_zuKAX6lcYR",
+      "strength": "hard",
+      "reason": "Taking tokens away from a fixed supply and finding what is left is the arithmetic every plan depends on.",
+      "confidence": "high",
+      "countercase": "Physical tokens let a learner see the remainder without written subtraction, but the take-away idea itself is still required."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_akBotspaf2",
+      "strength": "hard",
+      "reason": "Treating the tokens as energy stored in a battery and used by motors and lamps needs the idea of stored and transferred energy.",
+      "confidence": "medium",
+      "countercase": "A pure token puzzle can be solved without energy words; the topic is kept hard because its claim includes interpreting the store, not only the arithmetic."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_v8gu9eSaEg",
+      "strength": "soft",
+      "reason": "A declared supply that goes down with each use, with no free refill, is the same stock model at a simpler scale.",
+      "confidence": "medium",
+      "countercase": "The fuel-resource topic is about natural supplies; the reserve task can be taught from the token model alone."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_X_aDUBh-HF",
+      "strength": "soft",
+      "reason": "Knowing that a battery transfers energy to a motor or lamp helps explain why each action draws on the same store.",
+      "confidence": "medium",
+      "countercase": "The planning claim works with supplied costs and does not require an account of transfer pathways."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_Qzbh-_v0Gq",
+      "strength": "soft",
+      "reason": "Planning a fixed amount of pocket money across wants is a familiar version of choosing within a limit.",
+      "confidence": "medium",
+      "countercase": "Money budgets usually have no mandatory later step or minimum reserve, so the distinctive reasoning still has to be taught here."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_AigeWFgWIo",
+      "strength": "soft",
+      "reason": "Judging a design against stated criteria supports treating the reserve as a fixed success criterion.",
+      "confidence": "low",
+      "countercase": "A learner can follow a stated reserve rule without having judged designs against criteria before."
+    },
+    {
+      "group": "energy-reserve",
+      "topicId": "mt_e7179efcfaac8fe2",
+      "prerequisiteId": "mt_CDa5AVakLE",
+      "strength": "soft",
+      "reason": "Combining several costs and comparing the total with a capacity is a two-step addition and subtraction problem.",
+      "confidence": "medium",
+      "countercase": "Small token counts can be handled by counting piles, so formal two-step methods help but are not required."
     }
   ],
   "reversals": [
@@ -344,5 +407,8 @@
       "reason": "The recorded reason describes this direction, and the reviewed claims support it.",
       "countercase": "The relationship may be taught together; the existing strength is retained, and minimum ages alone are not used to justify reversal."
     }
-  ]
+  ],
+  "proposedGroups": {
+    "energy-reserve": "Proposed by Claude for S119 on 21 December 2026. Awaiting CK review; the earlier groups keep their 24 November approval."
+  }
 }

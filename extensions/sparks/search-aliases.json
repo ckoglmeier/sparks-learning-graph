@@ -4,53 +4,116 @@
   "aliases": [
     {
       "topicId": "mt_0df627589564d732",
-      "phrases": ["why do boats float", "will it float", "sink or float", "floating and sinking", "boat", "float"],
+      "phrases": [
+        "why do boats float",
+        "will it float",
+        "sink or float",
+        "floating and sinking",
+        "boat",
+        "float"
+      ],
       "reason": "The first, hands-on floating idea for ages 5 to 8: the same material sinks as a lump and floats as a hull. It answers the everyday boat question without a force explanation."
     },
     {
       "topicId": "mt_0124c7499b7c49de",
-      "phrases": ["buoyancy", "buoyant force", "upthrust", "why do ships float", "why does a heavy ship float"],
+      "phrases": [
+        "buoyancy",
+        "buoyant force",
+        "upthrust",
+        "why do ships float",
+        "why does a heavy ship float"
+      ],
       "reason": "The deeper floating idea: water supports a floating object. Older learners asking about buoyancy or heavy ships need this after Shape and floating."
     },
     {
       "topicId": "mt_92fa2c4720f84f79",
-      "phrases": ["displacement", "displaced water", "water level rises"],
+      "phrases": [
+        "displacement",
+        "displaced water",
+        "water level rises"
+      ],
       "reason": "The idea of water pushed aside by an immersed object, which floating explanations build on."
     },
     {
       "topicId": "mt_915b9dc0b3714097",
-      "phrases": ["density", "heavy for its size"],
+      "phrases": [
+        "density",
+        "heavy for its size"
+      ],
       "reason": "The equal-volume comparison that introduces density in this graph."
     },
     {
       "topicId": "mt_84988393c9e342de",
-      "phrases": ["feedback", "feedback loop", "closed loop", "thermostat", "self correcting"],
+      "phrases": [
+        "feedback",
+        "feedback loop",
+        "closed loop",
+        "thermostat",
+        "self correcting"
+      ],
       "reason": "The idea that a system measures its result again and corrects itself. A thermostat is the everyday example."
     },
     {
       "topicId": "mt_da7df960e3c3497f",
-      "phrases": ["sensor", "robot sensor", "sense and act"],
+      "phrases": [
+        "sensor",
+        "robot sensor",
+        "sense and act"
+      ],
       "reason": "Sensors, controllers and moving parts in a physical system, before feedback."
     },
     {
       "topicId": "mt_d1f48410cd8b4254",
-      "phrases": ["simple machines", "mechanical advantage", "ramp", "why ramps make lifting easier"],
+      "phrases": [
+        "simple machines",
+        "mechanical advantage",
+        "ramp",
+        "why ramps make lifting easier"
+      ],
       "reason": "The trade between force and distance in ramps, cranks and other simple machines."
     },
     {
       "topicId": "mt_vjMAN6sb7z",
-      "phrases": ["simple machines", "everyday machines"],
+      "phrases": [
+        "simple machines",
+        "everyday machines"
+      ],
       "reason": "The introductory simple-machines topic for ages 7 to 8."
     },
     {
       "topicId": "mt_9401faebe1804335",
-      "phrases": ["tipping", "why do things tip over", "centre of gravity", "center of gravity", "stability", "load placement"],
+      "phrases": [
+        "tipping",
+        "why do things tip over",
+        "centre of gravity",
+        "center of gravity",
+        "stability",
+        "load placement"
+      ],
       "reason": "Where a load sits and whether an object tips, with the support region."
     },
     {
       "topicId": "mt_qgb76wHN2X",
-      "phrases": ["fair test", "fair testing", "change one thing", "controlled experiment", "variables"],
+      "phrases": [
+        "fair test",
+        "fair testing",
+        "change one thing",
+        "controlled experiment",
+        "variables"
+      ],
       "reason": "The starting fair-testing topic for ages 7 to 10. Older variants appear next in results."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "phrases": [
+        "enough to get home",
+        "energy reserve",
+        "energy budget",
+        "battery budget",
+        "save energy for the way back",
+        "running out of battery"
+      ],
+      "reason": "Everyday ways of asking about keeping enough energy for the trip back; the topic name uses planning language that families rarely search for."
     }
   ]
 }

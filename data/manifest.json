@@ -26,7 +26,7 @@
     "cbse-ctai-2026"
   ],
   "counts": {
-    "topics": 1927,
+    "topics": 1928,
     "topicsBySubject": {
       "Computing": 54,
       "English": 339,
@@ -36,28 +36,28 @@
       "Life Skills": 49,
       "Mathematics": 583,
       "Personal & Social Development": 123,
-      "Science": 591,
+      "Science": 592,
       "Art & Design": 4,
       "Performing Arts": 5,
       "Français": 6
     },
-    "dependencies": 4046,
+    "dependencies": 4053,
     "curricula": 21,
     "curriculumStandards": 8721,
     "topicStandardLinks": 12566,
     "clusters": 177,
-    "teachingResearch": 1927,
+    "teachingResearch": 1928,
     "archivedTeachingResearch": 5,
-    "curriculumAlignments": 5383
+    "curriculumAlignments": 5384
   },
   "files": {
     "topics.json": {
-      "bytes": 2871082,
-      "sha256": "608e918bfb794f93b0ba546f06238f155ae0395cece3ec64e751a3382b15c9b8"
+      "bytes": 2873042,
+      "sha256": "db21c8896577cb24966bc8175098982822eaff5888c4e87d45f8807c416f2310"
     },
     "dependencies.json": {
-      "bytes": 891918,
-      "sha256": "e3f36996045c3b0520a2ed883509f662786b3d7fe7947f44f9c28e2feb5f2400"
+      "bytes": 893660,
+      "sha256": "ac02faa9aee2ff6c0560c206ec6454c200ba34be16778fc3d4b8694e4eaf411b"
     },
     "curriculum-standards.json": {
       "bytes": 1120253,
@@ -68,16 +68,16 @@
       "sha256": "4e112dd2fc3373666d9f33e7a0314798f282b67b650063ec5afeb69b7af5dbc3"
     },
     "teaching-research.json": {
-      "bytes": 32951115,
-      "sha256": "f9c5781ef9346b2020db896ee66c9c3226d192b58eff185670ce3343c61f7d53"
+      "bytes": 32966414,
+      "sha256": "4114695ada9a47fa9d8e563b2b53b80c3b51efbdeb34258bc5c566f6fbedce03"
     },
     "archived-teaching-research.json": {
       "bytes": 122155,
       "sha256": "c4d3acf94075f5436f6535371f6dd7420900431704e2f45c352d5c01b84b33bc"
     },
     "curriculum-alignments.json": {
-      "bytes": 1822261,
-      "sha256": "2ded7cc074e10965038ebe45b127afa0faf2e9334bec8f7ae66c2e39018223ab"
+      "bytes": 1822435,
+      "sha256": "5b3e60b05b7d93caf9a9f059a92c55813b51b19b66e7a2a02d0d4e505f4da63b"
     }
   },
   "excluded": [
@@ -87,12 +87,12 @@
   ],
   "teachingResearch": {
     "schemaVersion": 2,
-    "topicFileSha256": "608e918bfb794f93b0ba546f06238f155ae0395cece3ec64e751a3382b15c9b8",
+    "topicFileSha256": "db21c8896577cb24966bc8175098982822eaff5888c4e87d45f8807c416f2310",
     "canonicalSchemaSha256": "a8e05a32309e4579efe71c777d25106fecd2390fc2108139f54f6a94198b8f9f",
     "digestContract": "authored-research-json-v1",
     "coverage": {
-      "topicCount": 1927,
-      "withResearch": 1927,
+      "topicCount": 1928,
+      "withResearch": 1928,
       "withoutResearch": 0,
       "bySubject": {
         "Computing": {
@@ -136,8 +136,8 @@
           "withoutResearch": 0
         },
         "Science": {
-          "topics": 591,
-          "withResearch": 591,
+          "topics": 592,
+          "withResearch": 592,
           "withoutResearch": 0
         },
         "Art & Design": {

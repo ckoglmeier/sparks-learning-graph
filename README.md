@@ -4,11 +4,11 @@ An open map of what children can learn, how ideas connect, and ways to teach and
 
 Built on **[Marble Skill Taxonomy](https://github.com/withmarbleapp/os-taxonomy)**, created by [Marble](https://withmarble.com). We extended it while developing Sparks & Sprockets, a game about building machines and understanding how they work. The graph can be used independently of the game.
 
-**1,927 topics · 4,046 prerequisite connections · 1,927 teaching records**
+**1,928 topics · 4,053 prerequisite connections · 1,928 teaching records**
 
 [Download the graph](https://github.com/ckoglmeier/sparks-learning-graph/releases) · [US educator guide](docs/us-educator-guide.md) · [Data format](docs/data-format.md)
 
-The `main` branch contains this 1,927-topic update. The tagged **v0.1.0-rc.1** download contains the earlier 1,922-topic version. Clone `main` for the latest data.
+The `main` branch contains this 1,928-topic update. The tagged **v0.1.0-rc.1** download contains the earlier 1,922-topic version. Clone `main` for the latest data.
 
 ## See the connections
 
@@ -27,13 +27,14 @@ This example shows a few connections. It is not a complete teaching sequence. An
 
 ## What Sparks adds
 
-We preserve Marble’s 1,912 original topics and add **fifteen concepts** across practical engineering, navigation, music and French:
+We preserve Marble’s 1,912 original topics and add **sixteen concepts** across practical engineering, energy planning, navigation, music and French:
 
 | Question to explore | Added concepts |
 | --- | --- |
 | Why does it float? | Shape and floating, density, displacement, buoyancy and liquid pressure |
 | How does a machine respond? | Sensors, controllers and actuators; feedback |
 | What changes when you change the design? | Force and travel in simple machines, load placement and tipping, contact pressure, and solar-panel orientation |
+| Will there be enough energy to get home? | Planning a limited energy supply with a reserve |
 | How do I keep my bearings? | Using a compass to find directions |
 | How long does a sound—or a silence—last? | Sound and silence durations against a pulse |
 | What did I hear or read in French? | Sentence listening and spelling–sound decoding |

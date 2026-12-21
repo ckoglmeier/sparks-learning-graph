@@ -33,6 +33,12 @@
       "startActivityId": "activity_58d6ae97f4893fba1bdb0c4e",
       "status": "reviewed",
       "note": "Start with the ramp race. Changing two things at once first, then one, makes the rule felt rather than told. Ramps, a toy car and a tape measure are enough. The paper-plane test is a good fresh check afterwards."
+    },
+    {
+      "topicId": "mt_e7179efcfaac8fe2",
+      "startActivityId": "activity_aab213a4e34722fc",
+      "status": "reviewed",
+      "note": "Start with the ten-token trip and change the return cost to four before anything runs. Any small objects work as tokens. The costs are made-up teaching numbers, not measurements of a real battery."
     }
   ]
 }

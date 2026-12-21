@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — candidate, 21 December 2026
+
+- Added one concept and teaching record: planning a limited energy supply with a reserve (`mt_e7179efcfaac8fe2`), with seven proposed prerequisite links (two required, five helpful) recorded for review in `extensions/sparks/connection-review.json`. One previously unconnected topic, energy resources and limited supplies, is now linked as helpful background.
+- Added one activity, “Known spot or moving target”, to the Sparks record for sensing and acting in physical control systems.
+- Added an offline explorer toolkit (`explorer/`): search across every topic, including unconnected ones, and a printable teaching guide for each topic, with matching JavaScript and Python helpers.
+- Totals: 1,928 topics, 4,053 connections, 1,928 teaching records and 16 Sparks concepts. Original Marble topic and teaching claims and inherited connections are unchanged.
+
 ## Repository update — 24 November 2026
 
 - Added five concepts and teaching records: shape and floating, practical compass use, sound/rest durations, French sentence listening and French decoding.

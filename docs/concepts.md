@@ -1,6 +1,6 @@
 # Added concepts
 
-We added fifteen concepts to Marble’s graph. Each includes a question to ask, signs of understanding to look for, three activities, a check for understanding, sources and limits. Sources support the explanations; the activities have not been tested for learning outcomes. Suggested ages are guidance for teaching children through age 12.
+We added sixteen concepts to Marble’s graph. Each includes a question to ask, signs of understanding to look for, three activities, a check for understanding, sources and limits. Sources support the explanations; the activities have not been tested for learning outcomes. Suggested ages are guidance for teaching children through age 12.
 
 ## Comparing density using equal volumes
 
@@ -197,3 +197,13 @@ Use a declared taught set of French spelling-to-sound correspondences to decode 
 **What this covers:** See this topic’s complete [claim rationale](../extensions/sparks/claim-rationale.json) and [teaching record](../extensions/sparks/additions.json). We have not established an exact match to a curriculum standard.
 
 The five latest additions have medium authoring confidence. The compass-to-map and consonant-articulation-to-decoding connections have low confidence; both remain soft. Every connection’s reason and counterargument is recorded in the [connection review](../extensions/sparks/connection-review.json).
+
+## Planning a limited energy supply with a reserve
+
+`mt_e7179efcfaac8fe2` · proposed ages 8–12
+
+Given a stated energy capacity, supplied costs for each part of a job and a minimum reserve, choose a plan that sets aside a required later step, such as the trip back, and the reserve before spending on optional work. Explain the trade-off, show why finishing the job with less than the reserve still misses the requirement, and revise the plan before setting out when one cost changes. Costs are supplied teaching values, not measurements of real devices.
+
+**A question to try:** Lay out ten tokens. Going out costs 2, the job costs 3 and coming back costs 3; the rule is to come back with at least 2. Set aside the trip back and the spare first. Then make the way back cost 4. What has to change before setting out, and why does getting home with one token left not count? Repeat with a torch that must light the way back through dark rooms.
+
+**What this covers:** See this topic’s complete [claim rationale](../extensions/sparks/claim-rationale.json) and [teaching record](../extensions/sparks/additions.json). Its seven prerequisite links are proposed for review in `extensions/sparks/connection-review.json` (group `energy-reserve`). We have not established an exact match to a curriculum standard.

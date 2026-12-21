@@ -181,4 +181,4 @@ WestEd's [commercial trademark guidance](https://www.nextgenscience.org/ngss-tra
 
 ## Approved repository update
 
-Five further Sparks-authored claims extend early floating, navigation, music and French. Fifteen additions now accompany the original 1,912 unchanged topic and teaching records. Twenty-three additional soft links and seven corrected inherited directions are explicitly recorded in `extensions/sparks/connection-review.json`. Citations support bounded facts; source lessons and standards wording have not been imported. Existing catalogue treatment is unchanged.
+Five further Sparks-authored claims extend early floating, navigation, music and French. A sixteenth, energy planning with a reserve, was added on 21 December 2026. Sixteen additions now accompany the original 1,912 unchanged topic and teaching records. Twenty-three additional soft links and seven corrected inherited directions are explicitly recorded in `extensions/sparks/connection-review.json`. Citations support bounded facts; source lessons and standards wording have not been imported. Existing catalogue treatment is unchanged.
