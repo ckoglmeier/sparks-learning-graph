@@ -3004,9 +3004,9 @@
           "A small before-and-after table: capacity, each cost, what is left and whether the reserve rule is met."
         ],
         "commonMisconceptions": [
-          "If it gets home, the plan worked.",
-          "Spend on the job first; the trip back will sort itself out.",
-          "Anything left over is wasted, so the best plan ends with nothing.",
+          "It got home, so it worked.",
+          "Do the job first and worry about getting back later.",
+          "Leftover tokens are wasted, so use them all.",
           "The token costs are how much energy a real rover uses."
         ]
       },

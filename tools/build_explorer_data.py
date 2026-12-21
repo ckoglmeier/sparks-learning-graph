@@ -161,7 +161,8 @@ def build(root=ROOT, out=None):
     shards = {}
     stats = {'flagged': 0, 'noStart': 0, 'reviewed': 0}
     for tid in sorted(topics):
-        guide = make_guide(topics[tid], research[tid], pre[tid], nxt[tid], topics, reviews.get(tid), tid in g['additions'])
+        guide = make_guide(topics[tid], research[tid], pre[tid], nxt[tid], topics, reviews.get(tid), tid in g['additions'],
+                           related(tid, pre, nxt, topics))
         stats['flagged'] += bool(guide['flags'])
         stats['noStart'] += guide['start'] is None
         stats['reviewed'] += bool(guide['review'])
@@ -184,7 +185,26 @@ def plain(text):
     return re.sub(r'\*\*(.+?)\*\*', r'\1', str(text or '')).strip()
 
 
-def make_guide(t, r, pre, nxt, topics, review, sparks):
+def related(tid, pre, nxt, topics, limit=6):
+    """Topics that build on the same background, for guides with no recorded next step.
+
+    These are siblings in the graph, not recommendations: the guide labels them as sharing background.
+    """
+    if nxt[tid]:
+        return []
+    shared = {}
+    own = {e['prerequisiteId'] for e in pre[tid]}
+    for e in pre[tid]:
+        for d in nxt[e['prerequisiteId']]:
+            if d['topicId'] != tid and d['topicId'] not in own:
+                shared.setdefault(d['topicId'], []).append(e['prerequisiteId'])
+    subject = topics[tid]['subject']
+    ranked = sorted(shared, key=lambda i: (-len(shared[i]), topics[i]['subject'] != subject, topics[i]['name'], i))[:limit]
+    return [{'id': i, 'name': topics[i]['name'], 'subject': topics[i]['subject'], 'strength': 'related',
+             'reason': 'Also builds on ' + ' and '.join(sorted(topics[p]['name'] for p in shared[i])[:2]) + '.'} for i in ranked]
+
+
+def make_guide(t, r, pre, nxt, topics, review, sparks, related_ideas=()):
     flags = []
     acts = []
     slugs = []
@@ -251,7 +271,7 @@ def make_guide(t, r, pre, nxt, topics, review, sparks):
         'check': {'task': a.get('diagnosticPrompt'), 'answer': a.get('correctAnswer'),
                   'why': a.get('whatMakesItDiscriminate'), 'probe': a.get('probeDeeper', []),
                   'levels': a.get('responseLevels')},
-        'background': background, 'next': after,
+        'background': background, 'next': after, 'related': list(related_ideas),
         'limits': r['learn'].get('constraints', []), 'notes': r['learn'].get('reviewNotes', []),
         'sources': [{'id': s['id'], 'title': s.get('source'), 'url': s.get('url'), 'claim': s.get('claim')} for s in r['sources']],
         'confidence': r.get('confidence'), 'credit': (r.get('authorship') or {}).get('attribution'),

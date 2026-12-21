@@ -238,7 +238,7 @@ make makes made idea ideas`.split(/\s+/));
     const acts = g.activities;
     const act = acts.find((a) => a.id === activityId) || acts.find((a) => a.id === g.start) || null;
     const sourceName = new Map(g.sources.map((s, i) => [s.id, i + 1]));
-    const link = (l) => `<li><a href="${esc(topicHref(l.id))}" data-topic="${esc(l.id)}">${esc(l.name)}</a> <span class="sg-tag sg-${l.strength}">${l.strength === 'needed' ? 'Needed first' : 'Helpful'}</span>${l.reason ? `<span class="sg-reason">${esc(l.reason)}</span>` : ''}</li>`;
+    const link = (l) => `<li><a href="${esc(topicHref(l.id))}" data-topic="${esc(l.id)}">${esc(l.name)}</a> <span class="sg-tag sg-${l.strength}">${{ needed: 'Needed first', helpful: 'Helpful', related: 'Related' }[l.strength] || 'Helpful'}</span>${l.reason ? `<span class="sg-reason">${esc(l.reason)}</span>` : ''}</li>`;
     const tags = (a) => [a.screen && 'Uses a screen or app', a.missing && 'Refers to files not included', a.prepared && 'Adult prepares materials first'].filter(Boolean)
       .map((t) => `<span class="sg-tag sg-warn">${t}</span>`).join(' ');
     const notes = [];
@@ -284,7 +284,7 @@ ${notes.join('\n')}
   <${H(2)}>What it builds on</${H(2)}>
   ${g.background.length ? `<ul class="sg-links">${g.background.map(link).join('')}</ul>` : '<p class="sg-muted">No earlier ideas are recorded for this topic.</p>'}
   <${H(2)}>What to try next</${H(2)}>
-  ${g.next.length ? `<p class="sg-muted">Suggestions, not a fixed order.</p><ul class="sg-links">${g.next.slice(0, 6).map(link).join('')}</ul>${g.next.length > 6 ? `<details class="sg-details"><summary>${g.next.length - 6} more</summary><ul class="sg-links">${g.next.slice(6).map(link).join('')}</ul></details>` : ''}` : '<p class="sg-muted">No follow-on ideas are recorded yet.</p>'}
+  ${g.next.length ? `<p class="sg-muted">Suggestions, not a fixed order.</p><ul class="sg-links">${g.next.slice(0, 6).map(link).join('')}</ul>${g.next.length > 6 ? `<details class="sg-details"><summary>${g.next.length - 6} more</summary><ul class="sg-links">${g.next.slice(6).map(link).join('')}</ul></details>` : ''}` : (g.related && g.related.length ? `<p class="sg-muted">No next step is recorded for this idea yet. These ideas build on the same background, so they are good neighbours to explore:</p><ul class="sg-links">${g.related.map(link).join('')}</ul>` : '<p class="sg-muted">No follow-on ideas are recorded yet.</p>')}
   ${acts.length > 1 ? `<details class="sg-details sg-other-acts"><summary>All ${acts.length} recorded activities</summary><ol>${acts.map((a) => `<li><strong>${esc(a.title)}</strong> ${tags(a)}${list(a.steps)}</li>`).join('')}</ol></details>` : ''}
   ${g.tips.length ? `<details class="sg-details"><summary>Teaching tips</summary>${list(g.tips)}</details>` : ''}
   <details class="sg-details sg-sources"><summary>Limits, sources and credit</summary>

@@ -70,7 +70,7 @@ class ExplorerData(unittest.TestCase):
 
     def test_guides_are_complete_and_links_resolve(self):
         ids = {t['id'] for t in self.topics}
-        starts = 0
+        starts = related_guides = 0
         for t in self.topics:
             g = self.graph.guide(t['id'])
             self.assertIsNotNone(g, t['id'])
@@ -80,8 +80,15 @@ class ExplorerData(unittest.TestCase):
                 self.assertIn(g['start'], {a['id'] for a in g['activities']})
             else:
                 self.assertTrue(any(f['code'] == 'no-hands-on-activity' for f in g['flags']), t['id'])
-            for link in g['background'] + g['next']:
+            for link in g['background'] + g['next'] + g['related']:
                 self.assertIn(link['id'], ids)
+            # Related ideas only fill an empty next step, never repeat the topic or its own links.
+            if g['next']:
+                self.assertEqual(g['related'], [], t['id'])
+            own = {t['id']} | {x['id'] for x in g['background']}
+            self.assertFalse(own & {x['id'] for x in g['related']}, t['id'])
+            if g['related']:
+                related_guides += 1
             for e in g['misconceptions']:
                 self.assertTrue(e['response'], t['id'])
                 if e['revisit']:
@@ -89,6 +96,7 @@ class ExplorerData(unittest.TestCase):
             self.assertEqual([x['id'] for x in g['background']], [x['id'] for x in self.graph.prerequisites(t['id'])])
             self.assertEqual([x['id'] for x in g['next']], [x['id'] for x in self.graph.what_next(t['id'])])
         self.assertGreater(starts, len(self.topics) * 0.99)
+        self.assertGreater(related_guides, 300)  # most topics with no recorded next step get neighbours
 
     def test_pilot_guides_are_reviewed(self):
         for tid in ['mt_0df627589564d732', 'mt_84988393c9e342de', 'mt_d1f48410cd8b4254', 'mt_9401faebe1804335', 'mt_qgb76wHN2X']:
