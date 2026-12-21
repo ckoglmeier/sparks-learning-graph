@@ -219,7 +219,9 @@ make makes made idea ideas`.split(/\s+/));
   }
   // Node: openFolder('path/to/explorer/data')
   function openFolder(dir) {
-    const fs = require('fs'), path = require('path');
+    // Works whether this file was loaded with require() or import (a package with "type": "module").
+    const load = (m) => (typeof require === 'function' ? require(m) : process.getBuiltinModule(m));
+    const fs = load('fs'), path = load('path');
     const read = (p) => parseContainer(fs.readFileSync(path.join(dir, p), 'utf8'));
     return create(read('index.js'), { loadShard: (n) => read(`guides/g${String(n).padStart(3, '0')}.js`) });
   }

@@ -1465,8 +1465,8 @@
     },
     {
       "path": "explorer/sparks-graph.js",
-      "bytes": 21852,
-      "sha256": "a2627d01fe75f97650c5d40624a831c302ab977da73566bc1042901bdca6798c"
+      "bytes": 22048,
+      "sha256": "5302077d0efdae732924214d2f1deb658d094beb271faddb091edc87941d8c0f"
     },
     {
       "path": "explorer/tests/explorer.test.js",
