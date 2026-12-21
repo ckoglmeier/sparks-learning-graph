@@ -112,7 +112,7 @@
         if (focus && guideEl.getBoundingClientRect().top < 0) guideEl.scrollIntoView({ block: 'start' });
       }
       function draw(g) {
-        guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: href(g.id) + (activity && activity !== g.start ? '&activity=' + encodeURIComponent(activity) : ''), version: graph.version, h: heading });
+        guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: syncUrl || topicHref ? href(g.id) + (activity && activity !== g.start ? '&activity=' + encodeURIComponent(activity) : '') : '', version: graph.version, h: heading });
         guideEl.dataset.topic = g.id;
       }
       SG.bindGuide(guideEl, {

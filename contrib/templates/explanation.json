@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "explanation",
+  "topicId": "<mt_ ID of the topic>",
+  "audience": "child",
+  "text": "<a short explanation, 120 words or fewer; keep answers for adults out of child text>",
+  "sources": [{"title": "<source>", "url": "https://example.org/<page>", "claim": "<what it supports>"}],
+  "author": "<your name or organisation>",
+  "license": "CC-BY-SA-4.0"
+}

@@ -246,7 +246,7 @@ make makes made idea ideas`.split(/\s+/));
     for (const f of g.flags) notes.push(`<p class="sg-flag" data-flag="${esc(f.code)}">${esc(f.note)}</p>`);
     const switcher = controls && acts.length > 1 ? `<label class="sg-switch no-print">Choose an activity <select data-activity>${acts.map((a, i) => `<option value="${esc(a.id)}"${act && a.id === act.id ? ' selected' : ''}>${i + 1}. ${esc(a.title)}${a.screen ? ' (screen)' : ''}${a.missing ? ' (files not included)' : ''}</option>`).join('')}</select></label>` : '';
     const mainErr = g.misconceptions[0];
-    const actions = controls ? `<div class="sg-actions no-print"><button type="button" class="sg-btn" data-guide-print>Print this guide</button> <button type="button" class="sg-btn sg-quiet" data-guide-share${shareUrl ? ` data-url="${esc(shareUrl)}"` : ''}>Share link</button> <span class="sg-status" role="status" aria-live="polite"></span></div>` : '';
+    const actions = controls ? `<div class="sg-actions no-print"><button type="button" class="sg-btn" data-guide-print>Print this guide</button> ${shareUrl ? `<button type="button" class="sg-btn sg-quiet" data-guide-share data-url="${esc(shareUrl)}">Share link</button>` : ''} <span class="sg-status" role="status" aria-live="polite"></span></div>` : '';
 
     return `<article class="sg-guide" data-topic-id="${esc(g.id)}">
 <div class="sg-head">

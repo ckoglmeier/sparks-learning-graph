@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embedding the Sparks Learning Graph: example page</title>
+<!-- Everything below loads from this folder. No network, tracking, cookies, sign-in or hosted API. -->
+<link rel="stylesheet" href="../explorer/explorer.css">
+<style>
+  /* Your own page styles. The explorer inherits your font and keeps its styles under .sgx and .sg-guide. */
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #222; background: #fff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { margin: 0 0 20px; color: #555; }
+  .box { border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+  @media print { h1, .lead, .credit { display: none; } .box { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Our floating unit</h1>
+  <p class="lead">An example of a school or club page with the graph explorer placed inside it. Open this file straight from disk; it needs no server.</p>
+  <div class="box" id="graph">
+    <noscript>The explorer needs JavaScript. The same information is in ../explorer/data/.</noscript>
+  </div>
+  <p class="credit"><small>Learning graph built on Marble Skill Taxonomy (v1), © Generative Spark, Inc. (Marble), ODbL 1.0 and CC BY-SA 4.0; extended by Sparks &amp; Sprockets; not endorsed by Marble.</small></p>
+</div>
+<script src="../explorer/sparks-graph.js"></script>
+<script src="../explorer/explorer.js"></script>
+<script>
+  // Open on one topic, keep the host page's address unchanged, and start headings at level 2.
+  SparksGraphExplorer.mount(document.getElementById('graph'), {
+    data: '../explorer/data/',
+    topic: 'mt_0df627589564d732',
+    syncUrl: false,
+    heading: 2
+  });
+</script>
+</body>
+</html>

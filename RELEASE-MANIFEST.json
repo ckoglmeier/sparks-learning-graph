@@ -35,8 +35,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 1756,
-      "sha256": "6108d2add77e118345139ed62269a09f05aa006b061d9dcca7e8f85aac678928"
+      "bytes": 2814,
+      "sha256": "77ea8e1fd614a5eca6bae34e73aa5c9aac62500609a129e4e836f9c4c74c592d"
     },
     {
       "path": "LICENSE",
@@ -60,13 +60,33 @@
     },
     {
       "path": "README.md",
-      "bytes": 7251,
-      "sha256": "fac867d605f79c43a75c950afb14ec30d907eab50ad42a73ab12d94a41fce7fb"
+      "bytes": 7566,
+      "sha256": "77d5ee51c0ca764a5ad47029acb41f4c34965e24a30cde76541054d951cb1065"
     },
     {
       "path": "UPSTREAM.json",
       "bytes": 4780,
       "sha256": "279c6af21d85ea18caedc1d90f09cbc493da7336f63908b2753896c37b1e0834"
+    },
+    {
+      "path": "contrib/templates/activity.json",
+      "bytes": 1645,
+      "sha256": "02a7c9cb64e2eca60ca336d29255708406e24d09253c323813925ee47dc33c23"
+    },
+    {
+      "path": "contrib/templates/connection.json",
+      "bytes": 543,
+      "sha256": "a38617a62f90e922a82c6a75d6e1a176be70716c63ee8ec666c50f5daf486069"
+    },
+    {
+      "path": "contrib/templates/explanation.json",
+      "bytes": 387,
+      "sha256": "2b6df6042a08aa18033e16fed2f53b169a5b4d1a210b59b1e5a87ba317348d8c"
+    },
+    {
+      "path": "contrib/templates/misconception.json",
+      "bytes": 493,
+      "sha256": "b21cc34c8a2a6b9ecc841e474e29bb03feab32da297a99c173f2faebcdebba9f"
     },
     {
       "path": "data/archived-teaching-research.json",
@@ -157,6 +177,61 @@
       "path": "docs/validation.md",
       "bytes": 3232,
       "sha256": "89e2e3a18c04282c2059c03e0950e5424d38a44fedf36ab8c9af25f93dde33d2"
+    },
+    {
+      "path": "examples/README.md",
+      "bytes": 4064,
+      "sha256": "be7d3ade64000a6fb81e38f9cd6902817860eb3c55acb7ff8d497be3cdf045eb"
+    },
+    {
+      "path": "examples/activities/EX-001-cargo-raft/activity.json",
+      "bytes": 2960,
+      "sha256": "8c996987d871de2cabaf40bab7a7466f5a184634b7da3e26046d5c839b0bdd80"
+    },
+    {
+      "path": "examples/activities/EX-001-cargo-raft/adult.md",
+      "bytes": 611,
+      "sha256": "08a7ae75608b7516330f54f9e5344300d822b277d27480b670244b0d74c9a3f3"
+    },
+    {
+      "path": "examples/activities/EX-001-cargo-raft/child.md",
+      "bytes": 529,
+      "sha256": "05cadad93574ece23db5acccb48ddaf8eb8043e202077006604cc299862c09fe"
+    },
+    {
+      "path": "examples/activities/broken/EX-002-broken.json",
+      "bytes": 1052,
+      "sha256": "20b1110e9c098af5b9e61d7208f66b5a5c452fb743d7f4bc4712ae177bbf7db9"
+    },
+    {
+      "path": "examples/contributions/connection-strength.json",
+      "bytes": 664,
+      "sha256": "320798f1bfa93ebbcfe9484673fcde4d475180bb5a3a0c61eae9b0b7a2111937"
+    },
+    {
+      "path": "examples/contributions/misconception-floating.json",
+      "bytes": 609,
+      "sha256": "0880ca641092a661b7ac01fa8bf945ef5a3d2e9239dc801e9a6fcf6c76e1724b"
+    },
+    {
+      "path": "examples/embed.html",
+      "bytes": 1880,
+      "sha256": "3006ea22cadae25e29df3c19d2d78d5f3bb62869a3990c2fd804b6741dbf9adf"
+    },
+    {
+      "path": "examples/expected-output.txt",
+      "bytes": 1468,
+      "sha256": "2b6ea9699b147b85066b812020da7b304558d71f2adddc4dcd4706c8c45f5fdf"
+    },
+    {
+      "path": "examples/quickstart.mjs",
+      "bytes": 2619,
+      "sha256": "5443f5ebfa0a7a5f882af16da0d529efc733beb39d2ae44322f8d4fdafce2173"
+    },
+    {
+      "path": "examples/quickstart.py",
+      "bytes": 2344,
+      "sha256": "cb3f4b999a414cc4d6a2c7a86153fa78cab0ad736dd23a1093f3acfac8cf8a73"
     },
     {
       "path": "explorer/data/guides/g000.js",
@@ -1445,13 +1520,13 @@
     },
     {
       "path": "explorer/explorer.css",
-      "bytes": 7444,
-      "sha256": "56bccf42eaa24ec1ffd1685e7905df6f8fc9cb21ce3d04a2a88595cc2553d27b"
+      "bytes": 7517,
+      "sha256": "472ad52d04f52bd289fbbcfcabc996675f4e3d2ad2916ade0735b200034104a5"
     },
     {
       "path": "explorer/explorer.js",
-      "bytes": 12158,
-      "sha256": "f37f99c24619cd2b7e4ba9e39f52bef5ca0beab29730ad946a433e9f2fdefc03"
+      "bytes": 12186,
+      "sha256": "01f75243f89ea5c2231caf62fbaaa1d2399764c284b857dc7cd65e9ec801402f"
     },
     {
       "path": "explorer/index.html",
@@ -1466,7 +1541,7 @@
     {
       "path": "explorer/sparks-graph.js",
       "bytes": 22332,
-      "sha256": "d416d62cdb9ff02b5ba97c952f8019ee946cf0985f61737706f3d99dcdc9fd64"
+      "sha256": "ef4853f1bc0d022fa8f3badbd0a74eaa581d24e10203398b4d19c78dc3fcff57"
     },
     {
       "path": "explorer/tests/explorer.test.js",
@@ -1554,6 +1629,11 @@
       "sha256": "81a75a386599f31a32ed27e7b204b57992a344e2dc5a99169349deba7d60a54e"
     },
     {
+      "path": "schema/sparks-activity-1.schema.json",
+      "bytes": 5361,
+      "sha256": "d126072068480e5702ac4cb9fda95915779a41ab334b3943bc5312ff5b2fc821"
+    },
+    {
       "path": "schema/teaching-research.schema.json",
       "bytes": 17400,
       "sha256": "ce1bc28e86fd4966944065b7ae2cafbf6674c2492f35f074a46f4c3246c5c0ef"
@@ -1625,8 +1705,13 @@
     },
     {
       "path": "tools/refresh_manifest.py",
-      "bytes": 1516,
-      "sha256": "b541f3fea4dc06f89c3d48da89c0f694d920afa382595c76e403ee4d21483862"
+      "bytes": 1526,
+      "sha256": "d89233ed43a239ff56c88f415396fb4f56d36cce992ccb416edfe3253051d7df"
+    },
+    {
+      "path": "tools/test_examples.py",
+      "bytes": 6616,
+      "sha256": "7eba9e18dfbe6c75030fa77e42f6ec96cd8d735702f26f87389c9cb356790c9c"
     },
     {
       "path": "tools/test_explorer.py",
@@ -1642,6 +1727,11 @@
       "path": "tools/test_us_crosswalk.py",
       "bytes": 1132,
       "sha256": "64cfd2d405d3b2342b02cbdbf6cba83f75cb427ab7ceeef09de45b592a90cb34"
+    },
+    {
+      "path": "tools/validate_contribution.py",
+      "bytes": 19934,
+      "sha256": "d2393b2b83ec9584939515a1f056ae87b369a8de81242b63bad5945beef43869"
     },
     {
       "path": "tools/verify_release.py",

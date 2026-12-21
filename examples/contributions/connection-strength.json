@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "connection",
+  "change": "strength",
+  "topicId": "mt_e7179efcfaac8fe2",
+  "prerequisiteId": "mt_CDa5AVakLE",
+  "strength": "soft",
+  "reason": "Combining several costs and comparing the total with a capacity is a two-step addition and subtraction problem.",
+  "counterexample": "Small token counts can be handled by counting piles, so formal two-step methods help but are not required.",
+  "sources": [{"title": "Sparks Learning Graph topic: Planning a limited energy supply with a reserve", "claim": "The topic uses small supplied whole-number costs."}],
+  "author": "Sparks & Sprockets example",
+  "license": "CC-BY-SA-4.0"
+}

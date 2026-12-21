@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "id": "EX-001",
+  "title": "The Cargo Raft",
+  "question": "Does giving a raft raised edges help it carry more marbles?",
+  "fictional": true,
+  "concepts": [
+    {"id": "mt_0df627589564d732", "role": "primary", "nameAtPin": "Shape and floating"},
+    {"id": "mt_MRQcEvyPJv", "role": "supporting", "nameAtPin": "Did it happen as predicted?"}
+  ],
+  "priorKnowledge": ["Has seen some things float and some sink in a bowl of water."],
+  "graph": {"revision": "0.1.0-rc.2-dev"},
+  "ageEstimate": {"min": 6, "max": 9},
+  "timeMinutes": {"setup": 10, "total": 25},
+  "materials": [
+    {"item": "waterproof modelling clay", "quantity": "2 equal balls", "note": "weigh or measure them so they match"},
+    {"item": "marbles or coins, all the same", "quantity": "20"},
+    {"item": "a wide bowl or tray of water", "quantity": "1"}
+  ],
+  "safety": ["An adult stays with children near water. Marbles are a choking hazard for young children."],
+  "task": {
+    "predict": "Before trying, guess which raft will hold more marbles: a flat pancake or the same clay pressed into a dish with raised edges.",
+    "steps": [
+      "Press one ball into a flat pancake and the other into a shallow dish with raised edges. Use all the clay each time.",
+      "Float each one and add marbles one at a time to the middle until water comes over the edge or it sinks.",
+      "Count the marbles each held. Then squash the dish back into a ball and check it sinks again."
+    ]
+  },
+  "observe": [
+    "Says which shape held more before and after counting.",
+    "Points to the raised edges or the space inside the dish when explaining.",
+    "Notices that the clay is the same amount in both rafts."
+  ],
+  "changedCase": "Make a dish with lower edges from the same clay. Predict whether it holds more or fewer marbles than the first dish, then test it.",
+  "evidenceLimits": [
+    "Counting marbles shows what happened with these rafts. It does not show the learner can explain why boats float.",
+    "This is a fictional example of the activity format. It has not been tried with children."
+  ],
+  "files": [
+    {"path": "child.md", "role": "child-sheet"},
+    {"path": "adult.md", "role": "adult-guide"}
+  ],
+  "provenance": {
+    "author": "Sparks & Sprockets example",
+    "created": "2026-12-21",
+    "originality": "Original example written to show the activity format. No text is adapted from elsewhere.",
+    "sources": [
+      {"title": "Sparks Learning Graph topic: Shape and floating", "claim": "The graph topic describes reshaping the same material to change whether it floats; this example applies that idea to carrying a load."}
+    ]
+  },
+  "license": "CC-BY-SA-4.0",
+  "review": [
+    {"kind": "desk", "status": "done", "date": "2026-12-21", "by": "example author", "notes": "Checked for clear steps and a fair comparison."},
+    {"kind": "physical", "status": "unrun"},
+    {"kind": "child", "status": "unrun"}
+  ]
+}

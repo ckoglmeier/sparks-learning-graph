@@ -8,6 +8,8 @@ Built on **[Marble Skill Taxonomy](https://github.com/withmarbleapp/os-taxonomy)
 
 [Download the graph](https://github.com/ckoglmeier/sparks-learning-graph/releases) · [US educator guide](docs/us-educator-guide.md) · [Data format](docs/data-format.md)
 
+**Try it offline:** open `explorer/index.html` to search every topic and print a teaching guide. Developers: `python3 examples/quickstart.py "Why do boats float?"` or `node examples/quickstart.mjs`, an [embeddable explorer](examples/embed.html) and a [one-file activity format with a checker](examples/README.md).
+
 The `main` branch contains this 1,928-topic update. The tagged **v0.1.0-rc.1** download contains the earlier 1,922-topic version. Clone `main` for the latest data.
 
 ## See the connections

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "id": "<YOUR PREFIX-001, e.g. AB-001>",
+  "title": "<short title>",
+  "question": "<the question a child explores, in their words>",
+  "concepts": [
+    {"id": "<mt_ ID of the main graph topic>", "role": "primary", "nameAtPin": "<that topic's name>"}
+  ],
+  "priorKnowledge": ["<what the learner should already have seen or done>"],
+  "graph": {"revision": "<graph version from RELEASE-MANIFEST.json>"},
+  "ageEstimate": {"min": 6, "max": 9},
+  "timeMinutes": {"setup": 10, "total": 30},
+  "materials": [{"item": "<thing to collect>", "quantity": "<how many>"}],
+  "safety": ["<any supervision or hazard note, or delete this line>"],
+  "task": {
+    "predict": "<what the learner guesses before trying>",
+    "steps": ["<first thing the learner does>", "<next thing>"]
+  },
+  "observe": ["<something an adult can see or hear the learner do>"],
+  "changedCase": "<a new situation that checks the idea transfers>",
+  "evidenceLimits": ["<what finishing the activity does not show>"],
+  "files": [{"path": "child.md", "role": "child-sheet"}],
+  "provenance": {
+    "author": "<your name or organisation>",
+    "created": "2027-01-01",
+    "originality": "<what is original; anything adapted, from where and under which licence>",
+    "sources": [{"title": "<source or graph topic>", "url": "https://example.org/<page, or delete url>", "claim": "<what it supports>"}]
+  },
+  "license": "CC-BY-SA-4.0",
+  "review": [
+    {"kind": "desk", "status": "done", "date": "2027-01-01", "by": "<who read it through>"},
+    {"kind": "physical", "status": "unrun"},
+    {"kind": "child", "status": "unrun"}
+  ]
+}

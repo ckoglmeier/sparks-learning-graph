@@ -3,7 +3,7 @@
 """Refresh the inventory after deliberately reviewed changes."""
 import hashlib,json,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-ALLOWED_DIRS={'data','schema','extensions','supplements','docs','tools','.github','explorer','examples'}
+ALLOWED_DIRS={'data','schema','extensions','supplements','docs','tools','.github','explorer','examples','contrib'}
 ALLOWED_ROOT={'README.md','CHANGELOG.md','CONTRIBUTING.md','ATTRIBUTION.md','PROVENANCE.md','CITATION.cff','UPSTREAM.json','LICENSE','LICENSE-CONTENT','LICENSE-CODE','requirements-dev.txt','.gitignore'}
 
 def refresh(root=ROOT):

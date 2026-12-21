@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "misconception",
+  "topicId": "<mt_ ID of the topic>",
+  "pattern": "<the wrong idea in a child's words, e.g. Heavy things always sink.>",
+  "revealedBy": "<what the child says or does that shows it>",
+  "nextMove": "<what the adult tries next>",
+  "reteachPrerequisiteId": null,
+  "sources": [{"title": "<source>", "url": "https://example.org/<page>", "claim": "<what it supports>"}],
+  "author": "<your name or organisation>",
+  "license": "CC-BY-SA-4.0"
+}

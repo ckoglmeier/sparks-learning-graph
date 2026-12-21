@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "misconception",
+  "topicId": "mt_0df627589564d732",
+  "pattern": "The boat shape floats because the clay got lighter.",
+  "revealedBy": "Says the hull weighs less than the lump it was made from.",
+  "nextMove": "Weigh or balance the lump, reshape it into the hull and weigh it again before floating it.",
+  "reteachPrerequisiteId": null,
+  "sources": [{"title": "Sparks Learning Graph topic: Shape and floating", "claim": "The topic separates a change of shape from a change of material or amount."}],
+  "author": "Sparks & Sprockets example",
+  "license": "CC-BY-SA-4.0"
+}

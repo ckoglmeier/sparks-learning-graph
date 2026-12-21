@@ -1,0 +1,24 @@
+Sparks Learning Graph 0.1.0-rc.2-dev · data f342d0763208 · 1928 topics
+
+Question: Why do boats float?
+1. Shape and floating (mt_0df627589564d732) · ages 5–8 · matched reviewed phrase “why do boats float”, alias “boat”
+2. Buoyant support and floating (mt_0124c7499b7c49de) · ages 9–12 · matched name “float”
+3. Modelling with Sketches (mt_hi8cVycbwn) · ages 5–12 · matched prompt “boat”, prompt “float”
+
+Start with: Change only the shape
+  - Observe one pretested waterproof modelling lump, the same amount shaped by an adult into a watertight hull, and then the reformed lump.
+  - State what stayed the same and which outcome changed.
+
+If they say “All objects made of this material must sink.”
+  try: Compare the unchanged material with the changed whole-object shape.
+
+Builds on:
+  Changing Shapes of Solids [helpful]: Recognising that reshaping can leave the material unchanged supports isolating shape in the flotation comparison.
+  Did it happen as predicted? [helpful]: Comparing observed outcomes with recorded predictions supports using the controlled shape contrast as evidence.
+Try next (suggestions):
+  Buoyant support and floating [helpful]
+
+Source: Science Learning Hub, University of Waikato, Building Science Concepts: Floating and sinking, volume discussion
+  https://www.sciencelearn.org.nz/resources/3181-building-science-concepts-floating-and-sinking
+
+Attached lesson: EX-001 The Cargo Raft (fictional example)

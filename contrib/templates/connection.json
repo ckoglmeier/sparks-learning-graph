@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "connection",
+  "change": "add",
+  "topicId": "<mt_ ID of the later idea>",
+  "prerequisiteId": "<mt_ ID of the earlier idea it builds on>",
+  "strength": "soft",
+  "reason": "<why the later idea needs or benefits from the earlier one>",
+  "counterexample": "<a case where a learner could manage without it, or why none exists>",
+  "sources": [{"title": "<source>", "url": "https://example.org/<page>", "claim": "<what it supports>"}],
+  "author": "<your name or organisation>",
+  "license": "CC-BY-SA-4.0"
+}

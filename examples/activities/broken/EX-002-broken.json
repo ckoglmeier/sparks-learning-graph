@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "id": "EX-001",
+  "title": "Broken on purpose",
+  "question": "Which ramp makes a car go furthest?",
+  "fictional": true,
+  "concepts": [
+    {"id": "mt_doesNotExist01", "role": "primary", "nameAtPin": "Ramps"},
+    {"id": "mt_0df627589564d732", "role": "supporting", "nameAtPin": "Floating shapes"}
+  ],
+  "graph": {"revision": "0.1.0-rc.2-dev"},
+  "ageEstimate": {"min": 9, "max": 6},
+  "timeMinutes": {"total": 15},
+  "materials": [{"item": "toy car", "quantity": "1"}],
+  "task": {"predict": "Guess which ramp wins.", "steps": ["Roll the car down each ramp.", "Measure how far it goes."]},
+  "observe": ["Measures each distance from the same mark."],
+  "changedCase": "Try a third ramp height.",
+  "evidenceLimits": ["A longer roll is not an explanation."],
+  "files": [{"path": "missing-sheet.md", "role": "child-sheet"}],
+  "provenance": {"author": "example", "created": "2026-12-21", "originality": "Original.", "sources": []},
+  "license": "",
+  "review": [{"kind": "child", "status": "done"}]
+}
