@@ -10,14 +10,15 @@
 //
 // Options: data (folder with index.js and guides/), topic (open this topic first), syncUrl (keep ?topic= and
 // ?q= in the address bar; default true for a full page), topicHref (build links to topics), heading (level for
-// the guide title, default 2).
+// the guide title, default 2), onGuide(element, guide) (called after each guide is drawn, to add your own
+// content such as a lesson you attach to that topic ID).
 (function (root) {
   'use strict';
   const SG = root.SparksGraph;
   const esc = SG.escapeHtml;
   let uid = 0;
 
-  function mount(el, { data = 'data/', topic = null, syncUrl = true, topicHref = null, heading = 2, graph: given = null } = {}) {
+  function mount(el, { data = 'data/', topic = null, syncUrl = true, topicHref = null, heading = 2, graph: given = null, onGuide = null } = {}) {
     const id = 'sgx' + (++uid);
     el.classList.add('sgx');
     el.innerHTML = `<div class="sgx-loading" role="status">Loading the learning graph…</div>`;
@@ -114,6 +115,7 @@
       function draw(g) {
         guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: syncUrl || topicHref ? href(g.id) + (activity && activity !== g.start ? '&activity=' + encodeURIComponent(activity) : '') : '', version: graph.version, h: heading });
         guideEl.dataset.topic = g.id;
+        if (onGuide) { try { onGuide(guideEl, g); } catch (err) { console.warn('onGuide failed:', err); } }
       }
       SG.bindGuide(guideEl, {
         onActivity: async (act) => { activity = act; const g = await graph.guide(current); draw(g); setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value, topic: current, activity: act !== g.start ? act : null }); guideEl.querySelector('[data-activity]')?.focus(); },

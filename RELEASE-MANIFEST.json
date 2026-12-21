@@ -180,8 +180,8 @@
     },
     {
       "path": "examples/README.md",
-      "bytes": 4064,
-      "sha256": "be7d3ade64000a6fb81e38f9cd6902817860eb3c55acb7ff8d497be3cdf045eb"
+      "bytes": 4264,
+      "sha256": "d987c3b028aa328324a59b83c57d3180770ce4f0b2c86081c68568c899da6ea4"
     },
     {
       "path": "examples/activities/EX-001-cargo-raft/activity.json",
@@ -1525,8 +1525,8 @@
     },
     {
       "path": "explorer/explorer.js",
-      "bytes": 12186,
-      "sha256": "01f75243f89ea5c2231caf62fbaaa1d2399764c284b857dc7cd65e9ec801402f"
+      "bytes": 12443,
+      "sha256": "56e0b305133e24588ad4826b7821cce7a921bb9c29439532c35dedc4b6405cae"
     },
     {
       "path": "explorer/index.html",

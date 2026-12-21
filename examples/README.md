@@ -48,6 +48,8 @@ Open [embed.html](embed.html) straight from disk. It shows the explorer inside a
 
 With `syncUrl: false` the explorer leaves your address bar alone and hides its Share button, because your page would not reopen the same topic. To give each topic a real link on your site, pass `topicHref: (id) => '/science/floating?topic=' + id` and read `topic` on that page.
 
+To add your own material to a topic's guide, such as a lesson you keep for that topic ID, pass `onGuide: (element, guide) => { … }`. It runs each time a guide is drawn; `guide.id` is the topic ID.
+
 There is no tracking, cookies, sign-in or network request beyond the files in `explorer/`. Keep the credit line: the content is ODbL 1.0 and CC BY-SA 4.0, built on Marble Skill Taxonomy.
 
 ## 3. Attach and check one activity
