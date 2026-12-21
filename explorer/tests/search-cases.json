@@ -1,0 +1,22 @@
+{
+  "note": "Shared search cases. tools/test_explorer.py runs them in Python and explorer/tests/explorer.test.js runs them in JavaScript; both must agree with each other and with these expectations.",
+  "cases": [
+    {"query": "Why do boats float?", "first": "mt_0df627589564d732", "top": ["mt_0df627589564d732", "mt_0124c7499b7c49de"], "why": "The everyday boat question leads to the hands-on floating idea, then the deeper one."},
+    {"query": "buoyancy", "first": "mt_0124c7499b7c49de", "why": "Buoyancy used to return flight alone."},
+    {"query": "floating", "top": ["mt_0df627589564d732", "mt_0124c7499b7c49de"], "why": "Both floating topics come first, the earlier idea first."},
+    {"query": "Change only the shape", "first": "mt_0df627589564d732", "notAmbiguous": true, "why": "An exact activity title finds its topic."},
+    {"query": "Energy resources and limited supplies", "first": "mt_v8gu9eSaEg", "connected": false, "why": "A topic with no connections is still found by its exact title."},
+    {"query": "feedback", "first": "mt_84988393c9e342de"},
+    {"query": "fair test", "first": "mt_qgb76wHN2X"},
+    {"query": "tipping", "first": "mt_9401faebe1804335"},
+    {"query": "simple machines", "top": ["mt_vjMAN6sb7z", "mt_d1f48410cd8b4254"]},
+    {"query": "levers", "first": "mt_Q2k3fSwyzQ"},
+    {"query": "floating", "age": 10, "first": "mt_0124c7499b7c49de", "absent": ["mt_0df627589564d732"], "why": "An age narrows results to topics whose guidance includes it."},
+    {"query": "feedback", "subject": "English", "first": "mt_OyOYHlZ2_T"},
+    {"query": "zzqx", "empty": true},
+    {"query": "boyancy", "empty": true, "suggestion": "buoyancy", "why": "A misspelling offers a correction instead of a dead end."},
+    {"query": "why", "empty": true, "noteIncludes": "very common"},
+    {"query": "", "empty": true},
+    {"query": "floating", "subject": "Mathematics", "age": 5, "empty": true, "noteIncludes": "filters"}
+  ]
+}

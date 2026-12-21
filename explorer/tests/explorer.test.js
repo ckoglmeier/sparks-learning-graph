@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: MIT
+// Run: node --test explorer/tests/
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const SparksGraph = require('../sparks-graph.js');
+
+const graph = SparksGraph.openFolder(path.join(__dirname, '..', 'data'));
+const { cases } = require('./search-cases.json');
+
+test('shared search cases', () => {
+  for (const c of cases) {
+    const r = graph.search(c.query, { subject: c.subject || null, age: c.age ?? null });
+    const ids = r.results.map((x) => x.id);
+    if (c.empty) { assert.deepStrictEqual(ids, [], c.query); assert.ok(r.note, c.query); }
+    if (c.first) assert.strictEqual(ids[0], c.first, c.query);
+    if (c.top) assert.deepStrictEqual(ids.slice(0, c.top.length), c.top, c.query);
+    for (const a of c.absent || []) assert.ok(!ids.includes(a), c.query);
+    if (c.suggestion) assert.ok(r.suggestions.includes(c.suggestion), c.query);
+    if (c.noteIncludes) assert.ok(r.note.includes(c.noteIncludes), c.query);
+    if (c.notAmbiguous) assert.strictEqual(r.ambiguous, false, c.query);
+    if ('connected' in c) assert.strictEqual(r.results[0].connected, c.connected, c.query);
+  }
+});
+
+test('every topic is found by its own name; unique names come first', () => {
+  const count = new Map();
+  const key = (t) => SparksGraph.normalize(t.name);
+  for (const t of graph.topics()) count.set(key(t), (count.get(key(t)) || 0) + 1);
+  const misses = graph.topics().filter((t) => {
+    const r = graph.search(t.name, { limit: 20 }).results;
+    return count.get(key(t)) === 1 ? r[0]?.id !== t.id : !r.slice(0, count.get(key(t))).some((x) => x.id === t.id && x.exact);
+  }).map((t) => t.name);
+  assert.deepStrictEqual(misses, []);
+  // Topics that share a name are told apart by age or subject in the results.
+  assert.ok([...count.values()].some((n) => n > 1));
+});
+
+test('results explain themselves and carry the data version', () => {
+  const r = graph.search('Why do boats float?');
+  assert.strictEqual(r.version, graph.version.dataset);
+  assert.ok(r.results[0].reasons.some((x) => x.field === 'reviewed phrase'));
+  assert.deepStrictEqual(r.terms, ['boat', 'float']);
+});
+
+test('prerequisites and next steps agree with the guide and mark strength', async () => {
+  const id = 'mt_0124c7499b7c49de';
+  const g = await graph.guide(id);
+  assert.deepStrictEqual(graph.prerequisites(id).map((x) => x.id), g.background.map((x) => x.id));
+  assert.deepStrictEqual(graph.whatNext(id).map((x) => x.id), g.next.map((x) => x.id));
+  assert.ok(graph.prerequisites(id).every((x) => ['needed', 'helpful'].includes(x.strength) && x.reason));
+  assert.strictEqual(graph.prerequisites('mt_missing'), null);
+});
+
+test('activities mark the starting one; misconceptions carry responses', async () => {
+  const acts = await graph.activities('mt_0df627589564d732');
+  assert.strictEqual(acts.filter((a) => a.start).length, 1);
+  assert.strictEqual(acts.find((a) => a.start).title, 'Change only the shape');
+  const errs = await graph.misconceptions('mt_84988393c9e342de');
+  assert.ok(errs.some((e) => e.pattern === 'Any sensor makes a feedback loop.' && e.response));
+});
+
+test('every guide renders with answers kept out of the learner section', async () => {
+  const leaks = [];
+  for (const t of graph.topics()) {
+    const g = await graph.guide(t.id);
+    const html = SparksGraph.renderGuide(g, { version: graph.version });
+    const learner = html.slice(html.indexOf('<section class="sg-learner"'), html.indexOf('<section class="sg-adult"'));
+    assert.ok(learner.length > 0, t.id);
+    const esc = SparksGraph.escapeHtml;
+    const secrets = [g.check.answer, ...g.activities.map((a) => a.insight)].filter((s) => s && s.length > 30);
+    if (secrets.some((s) => learner.includes(esc(s)))) leaks.push(t.id);
+  }
+  assert.deepStrictEqual(leaks, []);
+});
+
+test('guide text is escaped', async () => {
+  const g = JSON.parse(JSON.stringify(await graph.guide('mt_0df627589564d732')));
+  g.name = '<img src=x onerror=alert(1)>';
+  g.activities[1].steps[0] = '<script>alert(1)</script>';
+  const html = SparksGraph.renderGuide(g, {});
+  assert.ok(!html.includes('<img src=x') && !html.includes('<script>'));
+});
+
+test('a missing data file fails clearly', () => {
+  assert.throws(() => SparksGraph.openFolder(path.join(__dirname, 'no-such-folder')), /ENOENT/);
+  assert.throws(() => SparksGraph.parseContainer('{}'), /Not a SparksGraphData file/);
+});

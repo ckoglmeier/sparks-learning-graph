@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "note": "Desk review of the explorer's teaching guide for pilot topics. A review chooses which recorded activity a guide opens with and notes anything a reader should know. It never changes the teaching record. Reviews describe a reading of the record, not a classroom or learner trial.",
+  "reviewedAt": "2026-12-21",
+  "reviewer": "claude (desk review)",
+  "topics": [
+    {
+      "topicId": "mt_0df627589564d732",
+      "startActivityId": "activity_714f35f64865683b",
+      "status": "reviewed",
+      "note": "Start with the lump, hull, lump comparison. It answers “Why do boats float?” directly. The adult pretests the material and the hull first. Foil is not a substitute: a squeezed foil ball can trap air and float. If a child says the bowl made the material lighter, trace the same piece through all three shapes. For the reason a hull floats, continue to Buoyant support and floating."
+    },
+    {
+      "topicId": "mt_84988393c9e342de",
+      "startActivityId": "activity_f5ace8024b884fca",
+      "status": "reviewed",
+      "note": "Start with “Is the loop closed?”. It targets the most common error, that any sensor makes a feedback loop. Ask whether a depth-triggered lamp changes the measured depth, then compare a motor that corrects depth. The record describes systems rather than equipment to build, so this works as a discussion with drawings."
+    },
+    {
+      "topicId": "mt_d1f48410cd8b4254",
+      "startActivityId": "activity_dc2bdb5f448b4cd3",
+      "status": "reviewed",
+      "note": "Start with the two ramps. A book and a board can show push against travel, but the record asks for low-friction comparisons and measured readings, so treat a home ramp as a rough demonstration. Listen for the free-energy error: a machine that saves force does not save energy."
+    },
+    {
+      "topicId": "mt_9401faebe1804335",
+      "startActivityId": "activity_bc7016b97a604d9e",
+      "status": "reviewed",
+      "note": "Start with “Widen or lower”. Two rigid models with different bases are the clearest first contrast. The record supplies the centre markers; children do not calculate them. Keep the safety limit visible: this is not a rule for real vehicles or people."
+    },
+    {
+      "topicId": "mt_qgb76wHN2X",
+      "startActivityId": "activity_58d6ae97f4893fba1bdb0c4e",
+      "status": "reviewed",
+      "note": "Start with the ramp race. Changing two things at once first, then one, makes the rule felt rather than told. Ramps, a toy car and a tape measure are enough. The paper-plane test is a good fresh check afterwards."
+    }
+  ]
+}

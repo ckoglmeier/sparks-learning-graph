@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparks Learning Graph explorer</title>
+<meta name="description" content="Find an idea, try an activity and print a teaching guide. Works offline from this folder.">
+<link rel="stylesheet" href="explorer.css">
+<style>
+  body { margin: 0; background: #fbfbf8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; }
+  .page-head h1 { margin: 0; font: 800 clamp(24px, 3vw, 34px)/1.15 system-ui, sans-serif; letter-spacing: -.5px; color: #1d2f35; }
+  .page-head p { margin: 6px 0 18px; color: #55666b; font: 15px/1.5 system-ui, sans-serif; }
+  .page-foot { margin-top: 32px; font: 13px/1.5 system-ui, sans-serif; color: #55666b; border-top: 1px solid #d6dcd9; padding-top: 12px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px; z-index: 9; }
+  @media print { .page-head, .page-foot { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to the explorer</a>
+<div class="page">
+  <header class="page-head">
+    <h1>Sparks Learning Graph explorer</h1>
+    <p>Find an idea, try an activity, listen for the explanation and print a guide. No account, game or internet connection needed.</p>
+  </header>
+  <main id="explorer">
+    <noscript><p>The explorer needs JavaScript. The same information is in <code>data/</code> and in the graph files under <code>../data/</code>.</p></noscript>
+  </main>
+  <footer class="page-foot">
+    Sparks Learning Graph, built on <a href="https://github.com/withmarbleapp/os-taxonomy">Marble Skill Taxonomy</a> (v1), © Generative Spark, Inc. (Marble).
+    Database under ODbL 1.0; learning content under CC BY-SA 4.0. Extended by Sparks &amp; Sprockets; Marble has not endorsed it.
+    A connection suggests what may support learning; it does not show what a learner has mastered. Explorer code: MIT.
+  </footer>
+</div>
+<script src="sparks-graph.js"></script>
+<script src="explorer.js"></script>
+<script>SparksGraphExplorer.mount(document.getElementById('explorer'), { data: 'data/' });</script>
+</body>
+</html>
