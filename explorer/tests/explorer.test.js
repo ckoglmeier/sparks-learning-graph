@@ -78,6 +78,16 @@ test('every guide renders with answers kept out of the learner section', async (
     const learner = html.slice(html.indexOf('<section class="sg-learner"'), html.indexOf('<section class="sg-adult"'));
     assert.ok(learner.length > 0, t.id);
     const esc = SparksGraph.escapeHtml;
+    const adult = html.slice(html.indexOf('<section class="sg-adult"'));
+    assert.doesNotMatch(html, /Draft for CK review/);
+    if (g.predict) {
+      assert.ok(adult.includes(esc(g.predict)), t.id);
+      assert.ok(!learner.includes(esc(g.predict)), t.id);
+    }
+    if (t.id === 'mt_Y9k86G8BBT') {
+      assert.match(learner, /Which do you think/);
+      assert.doesNotMatch(learner, /diagnostic tell/);
+    }
     const secrets = [g.check.answer, ...g.activities.map((a) => a.insight)].filter((s) => s && s.length > 30);
     if (secrets.some((s) => learner.includes(esc(s)))) leaks.push(t.id);
   }

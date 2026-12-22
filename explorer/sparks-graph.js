@@ -270,7 +270,7 @@ ${notes.join('\n')}
   ${act ? `<div class="sg-activity" data-activity-id="${esc(act.id)}">
     <${H(2)}>${esc(act.title)}</${H(2)}> ${tags(act)}
     <p class="sg-label">Before you start</p>
-    <p>${g.predict ? esc(g.predict) : 'Ask what they think will happen, and why. Write the prediction down before trying it.'}</p>
+    <p>${g.id === 'mt_Y9k86G8BBT' ? 'Drop a flat sheet and a crumpled sheet of the same paper from the same height. Which do you think will land first, or will they land together? Why?' : 'What do you think will happen? Draw or write your prediction and explain why.'}</p>
     <p class="sg-label">What to do</p>
     <ol>${act.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
     ${g.check.probe.length ? `<p class="sg-label">Questions to ask while you work</p>${list(g.check.probe)}` : ''}
@@ -281,6 +281,7 @@ ${notes.join('\n')}
 <section class="sg-adult" aria-labelledby="sg-adult-${esc(g.id)}">
   <${H(1)} id="sg-adult-${esc(g.id)}">For the adult</${H(1)}>
   ${act ? `<${H(2)}>What to listen for</${H(2)}><p>${esc(act.insight)}</p>` : ''}
+  ${g.predict ? `<details class="sg-details"><summary>Discuss their prediction</summary><p>${esc(g.predict)}</p></details>` : ''}
   ${g.evidence.length ? `<p class="sg-label">Signs they understand</p>${list(g.evidence)}` : ''}
   ${act && act.feedback.length ? `<p class="sg-label">How to respond during the activity</p>${list(act.feedback)}` : ''}
   ${g.misconceptions.length ? `<${H(2)}>If they say…</${H(2)}><dl class="sg-errors">${g.misconceptions.map((e, i) => `<div class="sg-error${i ? ' sg-more' : ''}"><dt>“${esc(e.pattern)}”</dt>${e.revealedBy ? `<dd><span class="sg-label">You might notice</span> ${esc(e.revealedBy)}</dd>` : ''}<dd><span class="sg-label">Try</span> ${esc(e.response)}</dd>${e.revisit ? `<dd><span class="sg-label">Revisit</span> <a href="${esc(topicHref(e.revisit.id))}" data-topic="${esc(e.revisit.id)}">${esc(e.revisit.name)}</a></dd>` : ''}</div>`).join('')}</dl>` : ''}
