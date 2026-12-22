@@ -199,7 +199,7 @@ class Validator(unittest.TestCase):
         self.assertGreater(tried, 800)
 
     # Spaces, tabs, line breaks, Unicode spaces, and characters that print as nothing.
-    BLANKS = [' ', '   ', '\t', '\n', '\r\n \t', '\u00a0', '\u2003\u2009', '\u3000', '\u2028', '\u200b', '\ufeff', '\u2800', '\u3164']
+    BLANKS = [' ', '   ', '\t', '\n', '\r\n \t', '\u00a0', '\u2003\u2009', '\u3000', '\u2028', '\u200b', '\ufeff', '\u2800', '\u3164', '\u180b', '\u180c', '\u180d', '\u180f', '\U000e0100', '\U000e01ef', '\u200b\U000e0101\t\u180c']
 
     def full_records(self):
         """One passing record of each kind, with every optional text field filled in."""
@@ -279,7 +279,7 @@ class Validator(unittest.TestCase):
 
     def test_ordinary_spacing_and_other_alphabets_are_kept(self):
         records = self.full_records()
-        texts = ['  Indented, with a trailing space ', 'Line one\n\n  Line two\t(tabbed)', 'Pourquoi\u00a0?', '\u200fלמה סירות צפות?', '船はなぜ\u3000浮くの', '👩\u200d🔬 tests boats', '?']
+        texts = ['  Indented, with a trailing space ', 'Line one\n\n  Line two\t(tabbed)', 'Pourquoi\u00a0?', '\u200fלמה סירות צפות?', '船はなぜ\u3000浮くの', '木\U000e0100', 'ᠠ\u180b', '👩\u200d🔬 tests boats', '?']
         with tempfile.TemporaryDirectory() as d:
             for text in texts:
                 for kind, field in [('misconception', 'nextMove'), ('connection', 'reason'), ('explanation', 'text'), ('activity', 'changedCase')]:

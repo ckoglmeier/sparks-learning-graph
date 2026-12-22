@@ -105,6 +105,7 @@ def is_blank(text):
     """True when nothing in the text can be seen: spaces of any alphabet, tabs, line breaks, control and formatting
     characters, and the few letters that are drawn as nothing."""
     return all(c.isspace() or c in '\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0' or '\ufe00' <= c <= '\ufe0f'
+               or '\u180b' <= c <= '\u180d' or c == '\u180f' or '\U000e0100' <= c <= '\U000e01ef'
                or unicodedata.category(c) in ('Cc', 'Cf', 'Zs', 'Zl', 'Zp') for c in text)
 
 
