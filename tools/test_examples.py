@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -199,7 +200,7 @@ class Validator(unittest.TestCase):
         self.assertGreater(tried, 800)
 
     # Spaces, tabs, line breaks, Unicode spaces, and characters that print as nothing.
-    BLANKS = [' ', '   ', '\t', '\n', '\r\n \t', '\u00a0', '\u2003\u2009', '\u3000', '\u2028', '\u200b', '\ufeff', '\u2800', '\u3164', '\u180b', '\u180c', '\u180d', '\u180f', '\U000e0100', '\U000e01ef', '\u200b\U000e0101\t\u180c']
+    BLANKS = [' ', '   ', '\t', '\n', '\r\n \t', '\u00a0', '\u2003\u2009', '\u3000', '\u2028', '\u200b', '\ufeff', '\u2800', '\u3164', '\u180b', '\u180c', '\u180d', '\u180f', '\U000e0100', '\U000e01ef', '\u200b\U000e0101\t\u180c', '\u2065', '\ufff8 \U000e0fff']
 
     def full_records(self):
         """One passing record of each kind, with every optional text field filled in."""
@@ -217,6 +218,16 @@ class Validator(unittest.TestCase):
             rec['sources'] = [rec['sources'][0], dict(rec['sources'][0], url='https://example.org/page')]
         return {'activity': activity, 'misconception': misconception, 'connection': connection, 'explanation': explanation}
 
+    @staticmethod
+    def with_text(record, field, text):
+        rec = copy.deepcopy(record)
+        keys = [int(k) if k.isdigit() else k for k in re.findall(r'[A-Za-z]+|\d+', field)]
+        at = rec
+        for k in keys[:-1]:
+            at = at[k]
+        at[keys[-1]] = text
+        return rec
+
     def test_blank_text_is_rejected_in_every_required_field_of_every_kind(self):
         optional = {'materials[0].note', 'review[0].notes'}
         tried = collections.Counter()
@@ -229,13 +240,7 @@ class Validator(unittest.TestCase):
                 self.assertEqual(self.check(p, [pathlib.Path(d) / 'none']).problems, [], kind)
                 for field, _ in list(vc.walk_strings(base)):
                     for blank in self.BLANKS:
-                        rec = copy.deepcopy(base)
-                        keys = [int(k) if k.isdigit() else k for k in re.findall(r'[A-Za-z]+|\d+', field)]
-                        at = rec
-                        for k in keys[:-1]:
-                            at = at[k]
-                        at[keys[-1]] = blank
-                        p.write_text(json.dumps(rec))
+                        p.write_text(json.dumps(self.with_text(base, field, blank)))
                         problems = self.check(p, [pathlib.Path(d) / 'none']).problems
                         tried[kind] += 1
                         with self.subTest(kind=kind, field=field, blank=ascii(blank)):
@@ -247,6 +252,14 @@ class Validator(unittest.TestCase):
                             self.assertGreater(len(said[0].split()), 3, 'says what to do')
         self.assertEqual(set(tried), {'activity', 'misconception', 'connection', 'explanation'})
         self.assertGreater(sum(tried.values()), 700)
+
+    def test_every_character_unicode_says_to_draw_as_nothing_is_blank(self):
+        # Default_Ignorable_Code_Point in Unicode 16, with the places it reserves for later use.
+        ranges = '00AD 034F 061C 115F-1160 17B4-17B5 180B-180F 200B-200F 202A-202E 2060-206F 3164 FE00-FE0F FEFF FFA0 FFF0-FFF8 1BCA0-1BCA3 1D173-1D17A E0000-E0FFF'
+        for r in ranges.split():
+            first, last = (r + '-' + r).split('-')[:2]
+            seen = [f'U+{c:04X}' for c in range(int(first, 16), int(last, 16) + 1) if not vc.is_blank(chr(c)) or vc.is_blank('a' + chr(c))]
+            self.assertEqual(seen, [], r)
 
     def test_blank_text_is_explained_on_the_command_line(self):
         records = self.full_records()
@@ -303,6 +316,26 @@ class Validator(unittest.TestCase):
             rec = self.full_records()['activity']
             rec['files'][0]['path'] = 'child\ud800.md'
             self.assertEqual(self.cli(rec, d)[0], 1)
+
+    def test_half_a_character_is_rejected_wherever_it_is(self):
+        # JSON can spell half of an emoji. It shows as nothing useful and cannot be saved as UTF-8.
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / 'x.json'
+            for kind, base in self.full_records().items():
+                for field, _ in list(vc.walk_strings(base)):
+                    for text in ('\ud800', 'Boats float \ud83d'):
+                        p.write_text(json.dumps(self.with_text(base, field, text)))
+                        with self.subTest(kind=kind, field=field, text=ascii(text)):
+                            self.assertIn(field, [f for f, _ in self.check(p).problems])
+
+    def test_numbers_too_long_to_read_are_explained(self):
+        # Python 3.11 and later refuse to read them. Older versions read them, and the activity checks reject them.
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / 'x.json'
+            p.write_text('{"schemaVersion": 1, "kind": "activity", "timeMinutes": {"total": ' + '9' * 6000 + '}}')
+            self.assertTrue(self.check(p).problems)
+            with unittest.mock.patch.object(vc.json, 'loads', side_effect=ValueError('Exceeds the limit (4300 digits) for integer string conversion')):
+                self.assertIn('number', self.check(p).problems[0][1])
 
     def test_unreadable_files_are_explained(self):
         with tempfile.TemporaryDirectory() as d:

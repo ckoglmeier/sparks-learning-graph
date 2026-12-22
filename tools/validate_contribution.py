@@ -101,12 +101,16 @@ def type_of(value):
             return name
 
 
+# Characters Unicode says to draw as nothing, with the places it reserves for more of them (Default_Ignorable_Code_Point),
+# and the empty Braille cell.
+INVISIBLE = re.compile('[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufe00-\ufe0f'
+                       '\ufeff\uffa0\ufff0-\ufff8\U0001bca0-\U0001bca3\U0001d173-\U0001d17a\U000e0000-\U000e0fff]')
+
+
 def is_blank(text):
     """True when nothing in the text can be seen: spaces of any alphabet, tabs, line breaks, control and formatting
-    characters, and the few letters that are drawn as nothing."""
-    return all(c.isspace() or c in '\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0' or '\ufe00' <= c <= '\ufe0f'
-               or '\u180b' <= c <= '\u180d' or c == '\u180f' or '\U000e0100' <= c <= '\U000e01ef'
-               or unicodedata.category(c) in ('Cc', 'Cf', 'Zs', 'Zl', 'Zp') for c in text)
+    characters, and characters that are drawn as nothing."""
+    return all(c.isspace() or INVISIBLE.match(c) or unicodedata.category(c) in ('Cc', 'Cf', 'Zs', 'Zl', 'Zp') for c in text)
 
 
 def join_path(path, key):
@@ -480,8 +484,11 @@ def validate(path, topics, edges, known_dirs):
     except NotJson as e:
         r.bad('file', str(e))
         return None, r
-    except ValueError as e:
+    except json.JSONDecodeError as e:
         r.bad('file', f'is not valid JSON ({e.msg} at line {e.lineno}, column {e.colno}). Check for a missing comma or quote there.')
+        return None, r
+    except ValueError:  # Python 3.11 and later will not read a whole number with thousands of digits
+        r.bad('file', 'contains a number with too many digits to read. Use an ordinary number.')
         return None, r
     if not isinstance(rec, dict):
         r.bad('file', 'should contain one JSON object.')
@@ -497,6 +504,8 @@ def validate(path, topics, edges, known_dirs):
             r.bad(field, f'still has template text {PLACEHOLDER.search(text).group(0)}. Replace it with your own words.')
         if EMAIL.search(text):
             r.bad(field, 'contains an email address. Leave contact details and learner information out of contributions.')
+        if any('\ud800' <= c <= '\udfff' for c in text):
+            r.bad(field, 'contains half of a character, often a cut-off emoji, which cannot be saved. Delete it or type it again.')
     schema = SMALL_KINDS.get(kind) or json.loads((ROOT / 'schema/sparks-activity-1.schema.json').read_text(encoding='utf-8'))
     start = len(r.problems)
     rec = check_shape(rec, schema, r)

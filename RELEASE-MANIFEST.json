@@ -1715,8 +1715,8 @@
     },
     {
       "path": "tools/test_examples.py",
-      "bytes": 21029,
-      "sha256": "8ed0289dfb9627e1dfccb7ca14f95f9ae5b413dd69624210e2cc0a28a79c49f4"
+      "bytes": 23063,
+      "sha256": "4f1a0c8835aa4ec7bce5f8d2c8ea7cb140e5d72a592f9b30542f410ea531f6c9"
     },
     {
       "path": "tools/test_explorer.py",
@@ -1735,8 +1735,8 @@
     },
     {
       "path": "tools/validate_contribution.py",
-      "bytes": 30434,
-      "sha256": "e346545c8b3843c0682c08b090ee0b2f786363c81b4af8ce695a2ba0c714d803"
+      "bytes": 31088,
+      "sha256": "1272e5f450cbd7e1f27f35579524212247b25f52b281b067edf69f8dbfb8df5e"
     },
     {
       "path": "tools/verify_release.py",
