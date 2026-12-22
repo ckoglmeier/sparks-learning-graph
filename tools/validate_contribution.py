@@ -8,7 +8,8 @@ or a connection correction. Works offline with the graph in this folder.
   python3 tools/validate_contribution.py contrib/templates/misconception.json
 
 Every problem names the field and says how to fix it. Exit code 0 means no problems
-(warnings are allowed); 1 means at least one problem; 2 means the file could not be read.
+(warnings are allowed); 1 means at least one problem, including a file that could not be read.
+Fields that are not part of the format are rejected wherever they appear, so nothing about a learner slips in.
 Templates are in contrib/templates/. The activity format is schema/sparks-activity-1.schema.json.
 """
 import argparse
@@ -23,7 +24,27 @@ KINDS = ('activity', 'explanation', 'misconception', 'connection')
 LICENSES = {'CC-BY-SA-4.0', 'CC-BY-4.0', 'CC0-1.0', 'ODbL-1.0', 'MIT', 'undecided'}
 PLACEHOLDER = re.compile(r'<[^<>]{2,}>')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
-PERSONAL_KEYS = {'learner', 'learners', 'child', 'children', 'student', 'students', 'results', 'scores', 'name', 'email'}
+PERSONAL_WORDS = {'learner', 'learners', 'child', 'children', 'student', 'students', 'pupil', 'pupils', 'kid', 'kids', 'result', 'results',
+                  'score', 'scores', 'grade', 'grades', 'name', 'names', 'email', 'phone', 'address', 'birthday', 'dob'}
+
+# The activity format is schema/sparks-activity-1.schema.json. The three smaller kinds are described here in the same
+# terms. check_shape understands only the schema words used in these two places.
+TEXT = {'type': 'string', 'minLength': 1}
+SOURCES = {'type': 'array', 'minItems': 1, 'items': {'type': 'object', 'required': ['title', 'claim'], 'additionalProperties': False,
+           'properties': {'title': TEXT, 'url': {'type': 'string'}, 'claim': TEXT}}}
+COMMON = {'schemaVersion': {'const': 1}, 'kind': TEXT, 'topicId': TEXT, 'sources': SOURCES, 'author': TEXT, 'license': TEXT}
+
+
+def small(**fields):
+    return {'type': 'object', 'additionalProperties': False, 'properties': dict(COMMON, **fields)}
+
+
+SMALL_KINDS = {
+    'explanation': small(audience=TEXT, text=TEXT),
+    'misconception': small(pattern=TEXT, revealedBy=TEXT, nextMove=TEXT, reteachPrerequisiteId={'type': ['string', 'null']}),
+    'connection': small(change=TEXT, prerequisiteId=TEXT, strength=TEXT, reason=TEXT, counterexample=TEXT),
+}
+TYPE_NAMES = {'string': 'text', 'array': 'a list', 'object': 'an object', 'integer': 'a whole number', 'boolean': 'true or false', 'null': 'null'}
 
 
 class Report:
@@ -67,6 +88,101 @@ def walk_strings(value, path=''):
             yield from walk_strings(v, f'{path}[{i}]')
     elif isinstance(value, str):
         yield path, value
+
+
+def type_of(value):
+    if value is None:
+        return 'null'
+    for kind, name in ((bool, 'boolean'), (int, 'integer'), (float, 'number'), (str, 'string'), (list, 'array'), (dict, 'object')):
+        if isinstance(value, kind):
+            return name
+
+
+def join_path(path, key):
+    if isinstance(key, int):
+        return f'{path}[{key}]'
+    if not re.fullmatch(r'[A-Za-z_][\w-]*', key):
+        return f'{path}[{json.dumps(key)}]'
+    return f'{path}.{key}' if path else key
+
+
+def looks_personal(key):
+    words = re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', key)
+    return any(w in PERSONAL_WORDS for w in re.split(r'[^a-z]+', words.lower()))
+
+
+def check_shape(value, schema, r, path=''):
+    """Report unexpected fields and wrong types, and return a copy without them, so later checks never meet a value
+    of the wrong kind. A list item of the wrong type becomes None, which keeps the other items' numbers right."""
+    want = schema.get('type') or ('string' if 'enum' in schema else None)  # every list of allowed values here is text
+    if want is not None:
+        want = want if isinstance(want, list) else [want]
+        got = type_of(value)
+        if got not in want:
+            found = {'number': 'a number', 'integer': 'a number', 'null': 'empty (null)'}.get(got) or TYPE_NAMES[got]
+            r.bad(path, f'should be {" or ".join(TYPE_NAMES[w] for w in want)}, not {found}.' + (' Give one value in quotes, without the [ ].' if got == 'array' and 'string' in want else ''))
+            return None
+    if isinstance(value, dict) and 'properties' in schema:
+        clean, allowed = {}, schema['properties']
+        for k, v in value.items():
+            where = join_path(path, k)
+            if k in allowed:
+                kept = check_shape(v, allowed[k], r, where)
+                if kept is not None or v is None:
+                    clean[k] = kept
+            elif looks_personal(k):
+                r.bad(where, 'looks like learner or personal information. Contributions describe activities, never children or their results. Remove it.')
+            else:
+                r.bad(where, f'is not part of the format. Remove it, or check the spelling. Fields allowed here: {", ".join(allowed)}.')
+        return clean
+    if isinstance(value, list) and 'items' in schema:
+        return [check_shape(v, schema['items'], r, join_path(path, i)) for i, v in enumerate(value)]
+    return value
+
+
+def check_limits(value, schema, r, path=''):
+    """The rest of the schema: required fields, allowed values, lengths and patterns. Runs last, and only speaks up
+    about fields nothing else has reported, because the checks above give more specific advice."""
+    reported = [f for f, _ in r.problems]
+
+    def related(a, b):
+        return a == b or a.startswith((b + '.', b + '[')) or b.startswith((a + '.', a + '['))
+
+    def bad(where, msg):
+        if not any(related(where, f) for f in reported):
+            r.bad(where or 'file', msg)
+
+    def walk(value, schema, path):
+        if value is None:
+            return
+        if 'const' in schema and (value != schema['const'] or isinstance(value, bool)):
+            bad(path, f'should be {schema["const"]}.')
+        if 'enum' in schema and value not in schema['enum']:
+            bad(path, f'should be one of {", ".join(schema["enum"])}.')
+        if isinstance(value, str):
+            if not value and schema.get('minLength'):
+                bad(path, 'is empty.')
+            elif len(value) < schema.get('minLength', 0):
+                bad(path, f'is too short. Use at least {schema["minLength"]} characters.')
+            elif len(value) > schema.get('maxLength', len(value)):
+                bad(path, f'is too long. Use at most {schema["maxLength"]} characters.')
+            elif 'pattern' in schema and not re.search(schema['pattern'], value):
+                bad(path, 'is not in the expected form. ' + schema.get('description', 'See the filled examples in examples/.'))
+        elif isinstance(value, int) and not isinstance(value, bool):
+            if value < schema.get('minimum', value) or value > schema.get('maximum', value):
+                bad(path, f'should be {schema["minimum"]} or more.' if 'maximum' not in schema else f'should be from {schema["minimum"]} to {schema["maximum"]}.')
+        elif isinstance(value, list):
+            if len(value) < schema.get('minItems', 0):
+                bad(path, f'needs at least {schema["minItems"]} item' + ('s.' if schema['minItems'] > 1 else '.'))
+            for i, v in enumerate(value):
+                walk(v, schema.get('items', {}), join_path(path, i))
+        elif isinstance(value, dict):
+            for k in schema.get('required', []):
+                if value.get(k) is None:
+                    bad(join_path(path, k), 'is missing.')
+            for k, v in value.items():
+                walk(v, schema.get('properties', {}).get(k, {}), join_path(path, k))
+    walk(value, schema, path)
 
 
 def need(rec, r, field, kind=str, nonempty=True, hint=''):
@@ -126,6 +242,13 @@ def check_license(rec, r):
         r.warn('license', f'{lic!r} is not one of {", ".join(sorted(LICENSES))}. A maintainer will need to check it.')
 
 
+def is_file(p):
+    try:
+        return p.is_file()
+    except (OSError, ValueError):  # a name too long for the disk, or with characters no file can have
+        return False
+
+
 def check_activity(rec, r, topics, path, known):
     rid = need(rec, r, 'id', hint='Use your own prefix and a number, for example EX-003.')
     if rid is not None:
@@ -142,7 +265,7 @@ def check_activity(rec, r, topics, path, known):
         roles = collections.Counter(c.get('role') for c in concepts if isinstance(c, dict))
         if roles['primary'] != 1:
             r.bad('concepts', f'needs exactly one concept with role "primary" (found {roles["primary"]}). Mark the others "supporting".')
-        ids = [c.get('id') for c in concepts if isinstance(c, dict)]
+        ids = [c['id'] for c in concepts if isinstance(c, dict) and c.get('id')]
         if len(ids) != len(set(ids)):
             r.bad('concepts', 'lists the same topic twice. Keep one entry per topic.')
         for i, c in enumerate(concepts):
@@ -188,7 +311,7 @@ def check_activity(rec, r, topics, path, known):
             r.bad(f'files[{i}]', 'needs a path relative to this file and a role.')
         elif pathlib.PurePosixPath(f['path']).is_absolute() or '..' in pathlib.PurePosixPath(f['path']).parts:
             r.bad(f'files[{i}].path', 'must stay inside the activity folder (no leading / and no ..).')
-        elif not p.is_file():
+        elif not is_file(p):
             r.bad(f'files[{i}].path', f'{f["path"]} was not found next to {path.name}. Add the file or remove this entry.')
     prov = need(rec, r, 'provenance', dict, hint='Add author, created, originality and sources.')
     if prov:
@@ -294,13 +417,42 @@ def rel(p):
         return str(p)
 
 
+class NotJson(Exception):
+    pass
+
+
+def no_repeats(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise NotJson(f'gives {json.dumps(k)} twice in the same object, so one value would be ignored. Keep one.')
+        out[k] = v
+    return out
+
+
+def no_constant(word):
+    raise NotJson(f'contains {word}, which is not valid JSON. Use an ordinary number.')
+
+
 def validate(path, topics, edges, known_dirs):
     path = pathlib.Path(path).resolve()
     r = Report()
     try:
-        rec = json.loads(path.read_text(encoding='utf-8'))
+        rec = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=no_repeats, parse_constant=no_constant)
     except FileNotFoundError:
         r.bad('file', 'was not found.')
+        return None, r
+    except OSError as e:
+        r.bad('file', 'is a folder. Give the .json file inside it.' if path.is_dir() else f'could not be read ({e.strerror}).')
+        return None, r
+    except UnicodeDecodeError:
+        r.bad('file', 'is not saved as UTF-8 text. Save it again with UTF-8 encoding.')
+        return None, r
+    except RecursionError:
+        r.bad('file', 'is nested too deeply to be a contribution.')
+        return None, r
+    except NotJson as e:
+        r.bad('file', str(e))
         return None, r
     except ValueError as e:
         r.bad('file', f'is not valid JSON ({e.msg} at line {e.lineno}, column {e.colno}). Check for a missing comma or quote there.')
@@ -319,9 +471,11 @@ def validate(path, topics, edges, known_dirs):
             r.bad(field, f'still has template text {PLACEHOLDER.search(text).group(0)}. Replace it with your own words.')
         if EMAIL.search(text):
             r.bad(field, 'contains an email address. Leave contact details and learner information out of contributions.')
-    for k in rec:
-        if k.lower() in PERSONAL_KEYS:
-            r.bad(k, 'looks like learner or personal information. Contributions describe activities, never children or their results.')
+    schema = SMALL_KINDS.get(kind) or json.loads((ROOT / 'schema/sparks-activity-1.schema.json').read_text(encoding='utf-8'))
+    start = len(r.problems)
+    rec = check_shape(rec, schema, r)
+    before = len(r.problems)
+    wrong_type = [f for f, m in r.problems[start:] if m.startswith('should be')]
     if kind == 'activity':
         check_activity(rec, r, topics, path, known_activity_ids(known_dirs, path))
     elif kind == 'explanation':
@@ -330,6 +484,9 @@ def validate(path, topics, edges, known_dirs):
         check_misconception(rec, r, topics)
     else:
         check_connection(rec, r, topics, edges)
+    # A value of the wrong type was set aside, so it now looks missing. Report it once, with its exact path.
+    r.problems[before:] = [(f, m) for f, m in r.problems[before:] if not any(w == f or w.startswith((f + '.', f + '[')) for w in wrong_type)]
+    check_limits(rec, schema, r)
     return rec, r
 
 

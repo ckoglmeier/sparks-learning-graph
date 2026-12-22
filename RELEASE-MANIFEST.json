@@ -180,8 +180,8 @@
     },
     {
       "path": "examples/README.md",
-      "bytes": 4264,
-      "sha256": "d987c3b028aa328324a59b83c57d3180770ce4f0b2c86081c68568c899da6ea4"
+      "bytes": 4423,
+      "sha256": "7c480b966cdead5d942545cb29c19f14263d88d81d6edb9e9c8281cc7811a260"
     },
     {
       "path": "examples/activities/EX-001-cargo-raft/activity.json",
@@ -1715,8 +1715,8 @@
     },
     {
       "path": "tools/test_examples.py",
-      "bytes": 6736,
-      "sha256": "fa78f3dfdba8b980671e236c3aa8ea0793b98bcbf8adf697e04413c4152a733d"
+      "bytes": 13692,
+      "sha256": "f421f12d063bcaed312865948f58bb9b6aa7b1c73c6d56fa972e4e6f47a7288b"
     },
     {
       "path": "tools/test_explorer.py",
@@ -1735,8 +1735,8 @@
     },
     {
       "path": "tools/validate_contribution.py",
-      "bytes": 20319,
-      "sha256": "53167ba2d4ffe02067da33c0523355fa0ea94b7ba1243436b35db5d015e94f2d"
+      "bytes": 28219,
+      "sha256": "763ae6de32e822e35c84d20e1c247e8e90924717a416114ea2108dbe989e6f2f"
     },
     {
       "path": "tools/verify_release.py",
