@@ -9,7 +9,7 @@
     {"id": "mt_doesNotExist01", "role": "primary", "nameAtPin": "Ramps"},
     {"id": "mt_0df627589564d732", "role": "supporting", "nameAtPin": "Floating shapes"}
   ],
-  "graph": {"revision": "0.1.0-rc.2"},
+  "graph": {"revision": "0.1.0-rc.3"},
   "ageEstimate": {"min": 9, "max": 6},
   "timeMinutes": {"total": 15},
   "materials": [{"item": "toy car", "quantity": "1"}],

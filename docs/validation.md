@@ -1,5 +1,14 @@
 # Release validation
 
+## Candidate 0.1.0-rc.3 — prepared 22 December 2026
+
+Not yet published. Repeats every rc.2 check below on the same graph data, plus checks for the two fixes in the changelog, each written first and seen to fail on rc.2:
+
+- **Search:** shared Python and JavaScript cases for the bike question, natural variants (bicycle, scooter, car, sled, pedalling, brakes), Earth science controls, and a small synthetic index that tests the ranking rule on its own. Every topic is still found by its own name.
+- **Contribution checker:** wrong values are placed at every position in the example activity, and an extra field in every object. Nothing the JSON Schema rejects gets through, and nothing stops the checker with an error. The eight problems in the broken example are unchanged.
+
+The rc.2 limits still apply.
+
 ## Candidate 0.1.0-rc.2 — prepared 21 December 2026
 
 Not yet published. Local checks on macOS with Python 3.9.6 and Node 26:

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-rc.3 — candidate prepared 22 December 2026 (not yet published)
+
+Fixes to the unpublished rc.2 after an independent review. The topics, connections and teaching records are the same.
+
+- Search no longer lets one shared word in a topic's name outrank a topic that answers the whole question. “What slows my bike down?” now opens Air Resistance & Friction instead of Fast & Slow Earth Changes. Everyday phrases were added for that topic, and a reviewed phrase counts only when all its words are in the search.
+- `tools/validate_contribution.py` rejects fields that are not part of the format at any depth, including learner names or scores inside `task`, and reports a value of the wrong kind with its exact field instead of stopping with an error.
+
 ## 0.1.0-rc.2 — candidate prepared 21 December 2026 (not yet published)
 
 - Added one concept and teaching record: planning a limited energy supply with a reserve (`mt_e7179efcfaac8fe2`), with seven proposed prerequisite links (two required, five helpful) recorded for review in `extensions/sparks/connection-review.json`. One previously unconnected topic, energy resources and limited supplies, is now linked as helpful background.
