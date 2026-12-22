@@ -30,6 +30,7 @@ make makes made idea ideas`.split(/\s+/));
       .replace(/[^a-z0-9]+/g, ' ').trim();
   }
   function stem(w) {
+    if (w === 'caring' || w === 'cared') return 'care'; // not “car”
     if (w.length <= 3) return w;
     if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
     for (const suf of ['ing', 'ed']) {
@@ -77,7 +78,7 @@ make makes made idea ideas`.split(/\s+/));
     const topics = new Map(), pre = new Map(), next = new Map(), df = new Map();
     for (const t of index.topics) {
       const sets = t.f.map((f) => new Set(f ? f.split(' ') : []));
-      const entry = { ...t, sets };
+      const entry = { ...t, sets, phrases: t.ph.slice(1).map((p) => [...new Set(tokens(p))]) };
       topics.set(t.id, entry); pre.set(t.id, []); next.set(t.id, []);
       for (const w of new Set(sets.flatMap((s) => [...s]))) df.set(w, (df.get(w) || 0) + 1);
     }
@@ -122,13 +123,17 @@ make makes made idea ideas`.split(/\s+/));
       const base = { query: String(query ?? ''), terms: qt, results: [], ambiguous: false, note: null, suggestions: [], version: version.dataset };
       if (!qt.length) return { ...base, note: norm ? 'Every word in that search is very common. Add the idea you are looking for, such as “floating” or “fair test”.' : 'Type a word or a question.' };
       const weights = qt.map((q) => 1 + 50 / ((df.get(q) || 0) + 5));
+      let total = 0;
+      for (const w of weights) total += w;
       const hits = [];
       const hitTerms = new Set();
       for (const t of topics.values()) {
         if (subject && t.s !== subject) continue;
         if (age != null && !(t.a[0] <= age && age <= t.a[1])) continue;
-        let matched = 0, score = 0;
+        let matched = 0, score = 0, named = 0, namedWords = 0;
         const reasons = [];
+        // A reviewed phrase names the topic only when all its words are in the search: “rolling dice” is not “rolling stops”.
+        const phraseWords = new Set(t.phrases.filter((p) => p.every((w) => qt.includes(w))).flat());
         qt.forEach((q, i) => {
           let best = 0, field = -1;
           for (let f = 0; f < 6; f++) {
@@ -138,7 +143,7 @@ make makes made idea ideas`.split(/\s+/));
             else if (q.length >= 4) { for (const x of words) if (x.length >= 4 && (x.startsWith(q) || q.startsWith(x))) { w = WEIGHTS[f] * 0.5; break; } }
             if (w > best) { best = w; field = f; }
           }
-          if (best > 0) { matched++; score += best * weights[i]; reasons.push({ term: q, field: FIELDS[field] }); hitTerms.add(q); }
+          if (best > 0) { matched++; score += best * weights[i]; if (field === 0 || phraseWords.has(q)) { named += weights[i]; namedWords++; } reasons.push({ term: q, field: FIELDS[field] }); hitTerms.add(q); }
         });
         let bonus = 0, exact = false;
         if (norm === t.ph[0]) { bonus = 1000; exact = true; reasons.unshift({ term: norm, field: 'exact name' }); }
@@ -148,12 +153,14 @@ make makes made idea ideas`.split(/\s+/));
         else if (norm.includes(' ') && t.ph.slice(1).some((p) => p.includes(norm))) bonus = 40;
         if (!matched && !bonus) continue;
         if (bonus >= 300) matched = qt.length;
-        // Direct: the words are in the topic's name or a reviewed phrase, rather than mentioned in passing.
-        const direct = bonus >= 300 || reasons.some((r) => r.field === 'name' || r.field === 'alias');
-        hits.push({ t, matched, score: score + bonus, reasons, exact, strong: bonus >= 300, direct });
+        // Direct: the topic's name or reviewed phrases cover half the words of the search, or a third of it by how
+        // telling each word is. One common word is not enough: “slow” alone does not make a question about a bike
+        // slowing down a question about Fast & Slow Earth Changes.
+        const direct = bonus > 0 || namedWords * 2 >= qt.length || named * 3 >= total;
+        hits.push({ t, matched, score: score + bonus, reasons, exact, strong: bonus >= 300, direct, named: bonus > 0 || reasons.some((r) => r.field === 'name' || r.field === 'alias') });
       }
       // When some topics are named for the search, leave out ones that only mention part of it in passing.
-      if (hits.some((h) => h.direct)) for (let i = hits.length - 1; i >= 0; i--) if (!hits[i].direct && hits[i].matched < qt.length) hits.splice(i, 1);
+      if (hits.some((h) => h.direct)) for (let i = hits.length - 1; i >= 0; i--) if (!hits[i].named && hits[i].matched < qt.length) hits.splice(i, 1);
       hits.sort((a, b) => b.direct - a.direct || b.matched - a.matched || b.score - a.score || a.t.a[0] - b.t.a[0] || cmp(a.t.n, b.t.n) || cmp(a.t.id, b.t.id));
       const results = hits.slice(0, limit).map((h) => ({ ...brief(h.t), score: round3(h.score), matched: h.matched, of: qt.length, exact: h.exact, direct: h.direct, reasons: h.reasons }));
       const out = { ...base, results };

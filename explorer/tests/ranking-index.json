@@ -1,0 +1,351 @@
+{
+ "note": "Synthetic topics for the ranking rule. Not graph content.",
+ "version": {
+  "format": "sparks-graph-explorer/1",
+  "dataset": "test"
+ },
+ "attribution": "",
+ "subjects": [
+  "Science"
+ ],
+ "shards": 256,
+ "edges": [],
+ "topics": [
+  {
+   "id": "mt_earth",
+   "n": "Slow changes",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "slow changes"
+   ],
+   "at": [],
+   "f": [
+    "slow change",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_bike",
+   "n": "Rubbing surfaces",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "rubbing surfaces"
+   ],
+   "at": [],
+   "f": [
+    "rub surface",
+    "",
+    "slow bike down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other0",
+   "n": "Other 0",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 0"
+   ],
+   "at": [],
+   "f": [
+    "other0",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other1",
+   "n": "Other 1",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 1"
+   ],
+   "at": [],
+   "f": [
+    "other1",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other2",
+   "n": "Other 2",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 2"
+   ],
+   "at": [],
+   "f": [
+    "other2",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other3",
+   "n": "Other 3",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 3"
+   ],
+   "at": [],
+   "f": [
+    "other3",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other4",
+   "n": "Other 4",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 4"
+   ],
+   "at": [],
+   "f": [
+    "other4",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other5",
+   "n": "Other 5",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 5"
+   ],
+   "at": [],
+   "f": [
+    "other5",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other6",
+   "n": "Other 6",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 6"
+   ],
+   "at": [],
+   "f": [
+    "other6",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other7",
+   "n": "Other 7",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 7"
+   ],
+   "at": [],
+   "f": [
+    "other7",
+    "",
+    "slow down",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other8",
+   "n": "Other 8",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 8"
+   ],
+   "at": [],
+   "f": [
+    "other8",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other9",
+   "n": "Other 9",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 9"
+   ],
+   "at": [],
+   "f": [
+    "other9",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other10",
+   "n": "Other 10",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 10"
+   ],
+   "at": [],
+   "f": [
+    "other10",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "mt_other11",
+   "n": "Other 11",
+   "s": "Science",
+   "d": "Test",
+   "a": [
+    5,
+    12
+   ],
+   "c": true,
+   "sp": false,
+   "ph": [
+    "other 11"
+   ],
+   "at": [],
+   "f": [
+    "other11",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ ]
+}

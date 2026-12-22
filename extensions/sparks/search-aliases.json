@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Reviewed everyday words and questions that lead to a topic. Each phrase must name the idea a parent or teacher is looking for. Phrases help search rank a topic; they never create, remove or change a connection or a teaching claim.",
+  "note": "Reviewed everyday words and questions that lead to a topic. Each phrase must name the idea a parent or teacher is looking for. Phrases help search rank a topic; they never create, remove or change a connection or a teaching claim. A phrase counts as naming its topic only when all its words, apart from very common ones, are in the search.",
   "aliases": [
     {
       "topicId": "mt_0df627589564d732",
@@ -114,6 +114,25 @@
         "running out of battery"
       ],
       "reason": "Everyday ways of asking about keeping enough energy for the trip back; the topic name uses planning language that families rarely search for."
+    },
+    {
+      "topicId": "mt_Y9k86G8BBT",
+      "phrases": [
+        "things slow down",
+        "bike",
+        "bike brakes",
+        "bicycle",
+        "scooter",
+        "skateboard",
+        "pedalling",
+        "pedaling",
+        "car slows",
+        "car stops",
+        "sled slows",
+        "rolling slows",
+        "rolling stops"
+      ],
+      "reason": "Everyday questions about what slows moving things. The record already asks about bike brakes and slowing down, but its name uses science words a parent may not search for."
     }
   ]
 }

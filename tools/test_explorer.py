@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'explorer' / 'python'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_explorer_data  # noqa: E402
-from sparks_graph import open_folder  # noqa: E402
+from sparks_graph import Graph, open_folder  # noqa: E402
 
 DATA = ROOT / 'explorer' / 'data'
 CASES = json.loads((ROOT / 'explorer' / 'tests' / 'search-cases.json').read_text())['cases']
@@ -67,6 +67,12 @@ class ExplorerData(unittest.TestCase):
                     self.assertFalse(r['ambiguous'])
                 if 'connected' in case:
                     self.assertEqual(r['results'][0]['connected'], case['connected'])
+
+    def test_one_shared_word_in_a_name_does_not_outrank_a_whole_question(self):
+        g = Graph(json.loads((ROOT / 'explorer/tests/ranking-index.json').read_text()))
+        self.assertEqual(g.search('What slows my bike down?')['results'][0]['id'], 'mt_bike')
+        self.assertEqual(g.search('slow changes')['results'][0]['id'], 'mt_earth')
+        self.assertEqual(g.search('slow')['results'][0]['id'], 'mt_earth')
 
     def test_guides_are_complete_and_links_resolve(self):
         ids = {t['id'] for t in self.topics}

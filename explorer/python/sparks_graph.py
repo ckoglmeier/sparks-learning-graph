@@ -30,6 +30,8 @@ def normalize(text):
 
 
 def stem(w):
+    if w in ('caring', 'cared'):
+        return 'care'  # not “car”
     if len(w) <= 3:
         return w
     if w.endswith('ies') and len(w) > 4:
@@ -106,7 +108,7 @@ class Graph:
         self._topics, self._pre, self._next, self._df = {}, {}, {}, {}
         for t in index['topics']:
             sets = [set(f.split(' ')) if f else set() for f in t['f']]
-            self._topics[t['id']] = dict(t, sets=sets)
+            self._topics[t['id']] = dict(t, sets=sets, phrases=[set(tokens(p)) for p in t['ph'][1:]])
             self._pre[t['id']], self._next[t['id']] = [], []
             for w in set().union(*sets):
                 self._df[w] = self._df.get(w, 0) + 1
@@ -169,13 +171,18 @@ class Graph:
                             if norm else 'Type a word or a question.')
             return base
         weights = [1 + 50 / (self._df.get(q, 0) + 5) for q in qt]
+        total, terms = 0, set(qt)
+        for w in weights:  # added in order, like the JavaScript twin (sum() rounds differently from Python 3.12)
+            total += w
         hits, hit_terms = [], set()
         for t in self._topics.values():
             if subject and t['s'] != subject:
                 continue
             if age is not None and not (t['a'][0] <= age <= t['a'][1]):
                 continue
-            matched, score, reasons = 0, 0, []
+            matched, score, named, named_words, reasons = 0, 0, 0, 0, []
+            # A reviewed phrase names the topic only when all its words are in the search: “rolling dice” is not “rolling stops”.
+            phrase_words = set().union(*(p for p in t['phrases'] if p <= terms))
             for i, q in enumerate(qt):
                 best, field = 0, -1
                 for f in range(6):
@@ -193,6 +200,9 @@ class Graph:
                 if best > 0:
                     matched += 1
                     score += best * weights[i]
+                    if field == 0 or q in phrase_words:
+                        named += weights[i]
+                        named_words += 1
                     reasons.append({'term': q, 'field': FIELDS[field]})
                     hit_terms.add(q)
             bonus, exact = 0, False
@@ -214,13 +224,15 @@ class Graph:
                 continue
             if bonus >= 300:
                 matched = len(qt)
-            # Direct: the words are in the topic's name or a reviewed phrase, rather than mentioned in passing.
-            direct = bonus >= 300 or any(r['field'] in ('name', 'alias') for r in reasons)
+            # Direct: the topic's name or reviewed phrases cover half the words of the search, or a third of it by how
+            # telling each word is. One common word is not enough: “slow” alone does not make a question about a bike
+            # slowing down a question about Fast & Slow Earth Changes.
+            direct = bonus > 0 or named_words * 2 >= len(qt) or named * 3 >= total
             hits.append({'t': t, 'matched': matched, 'score': score + bonus, 'reasons': reasons, 'exact': exact,
-                         'strong': bonus >= 300, 'direct': direct})
+                         'strong': bonus >= 300, 'direct': direct, 'named': bonus > 0 or any(r['field'] in ('name', 'alias') for r in reasons)})
         # When some topics are named for the search, leave out ones that only mention part of it in passing.
         if any(h['direct'] for h in hits):
-            hits = [h for h in hits if h['direct'] or h['matched'] == len(qt)]
+            hits = [h for h in hits if h['named'] or h['matched'] == len(qt)]
         hits.sort(key=lambda h: (-h['direct'], -h['matched'], -h['score'], h['t']['a'][0], h['t']['n'], h['t']['id']))
         results = [dict(self._brief(h['t']), score=_round3(h['score']), matched=h['matched'], of=len(qt),
                         exact=h['exact'], direct=h['direct'], reasons=h['reasons']) for h in hits[:limit]]

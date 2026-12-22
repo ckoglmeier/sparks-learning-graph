@@ -36,6 +36,16 @@ test('every topic is found by its own name; unique names come first', () => {
   assert.ok([...count.values()].some((n) => n > 1));
 });
 
+// A tiny index, so the rule is checked apart from the graph's own words and reviewed phrases.
+// tools/test_explorer.py runs the same check in Python.
+const tiny = require('./ranking-index.json');
+test('one shared word in a name does not outrank a topic that matches the whole question', () => {
+  const g = SparksGraph.create(tiny);
+  assert.strictEqual(g.search('What slows my bike down?').results[0].id, 'mt_bike');
+  assert.strictEqual(g.search('slow changes').results[0].id, 'mt_earth');
+  assert.strictEqual(g.search('slow').results[0].id, 'mt_earth');
+});
+
 test('results explain themselves and carry the data version', () => {
   const r = graph.search('Why do boats float?');
   assert.strictEqual(r.version, graph.version.dataset);
