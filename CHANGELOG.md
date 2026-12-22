@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.6 — local candidate prepared 22 December 2026
+
+Teaching guides put prediction guidance in the adult section. Five stale review notes were removed from Sparks additions. The contribution checker limits whole numbers to 4,300 digits across Python versions, subject to stricter interpreter limits.
+
 ## 0.1.0-rc.5 — candidate prepared 22 December 2026 (not yet published)
 
 Fixes to the contribution checker in the unpublished rc.4 after a third independent review. The topics, connections and teaching records are the same.

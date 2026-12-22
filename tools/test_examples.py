@@ -11,7 +11,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -329,13 +328,19 @@ class Validator(unittest.TestCase):
                             self.assertIn(field, [f for f, _ in self.check(p).problems])
 
     def test_numbers_too_long_to_read_are_explained(self):
-        # Python 3.11 and later refuse to read them. Older versions read them, and the activity checks reject them.
+        activity = self.full_records()['activity']
         with tempfile.TemporaryDirectory() as d:
-            p = pathlib.Path(d) / 'x.json'
-            p.write_text('{"schemaVersion": 1, "kind": "activity", "timeMinutes": {"total": ' + '9' * 6000 + '}}')
-            self.assertTrue(self.check(p).problems)
-            with unittest.mock.patch.object(vc.json, 'loads', side_effect=ValueError('Exceeds the limit (4300 digits) for integer string conversion')):
-                self.assertIn('number', self.check(p).problems[0][1])
+            self.assertEqual(self.cli(activity, d)[0], 0)
+            # Supply the digits as JSON so the test runner never converts a giant integer.
+            activity['timeMinutes']['total'] = 'DURATION'
+            template = json.dumps(activity)
+            for digits, expected in [(4300, 0), (4301, 1), (6000, 1)]:
+                with self.subTest(digits=digits):
+                    code, out = self.cli(template.replace('"DURATION"', '9' * digits), d)
+                    self.assertEqual(code, expected, out)
+                    if expected:
+                        self.assertIn('1 problem\n', out)
+                        self.assertIn('whole number with more than 4300 digits', out)
 
     def test_unreadable_files_are_explained(self):
         with tempfile.TemporaryDirectory() as d:

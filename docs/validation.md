@@ -1,5 +1,9 @@
 # Release validation
 
+## Candidate 0.1.0-rc.6 — prepared 22 December 2026
+
+The rendering test checks every guide for internal draft notes and verifies that prediction guidance stays in the adult section. The contribution test starts with a complete activity and checks durations of 4,300, 4,301 and 6,000 digits. The earlier limits on learner testing and release approval remain.
+
 ## Candidate 0.1.0-rc.5 — prepared 22 December 2026
 
 Not yet published. Repeats every rc.4 check below on the same graph data. New checks, each seen to fail on the code before its fix: twenty-two kinds of blank text in every text field of a full record of each kind, every character in Unicode's list of those drawn as nothing, half characters in every text field, and a 6,000-digit number. Mongolian text and Han text with variation selectors still pass unchanged. The checker was also run on Python 3.12 as well as 3.9.

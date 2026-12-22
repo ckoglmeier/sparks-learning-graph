@@ -61,7 +61,7 @@ cp contrib/templates/activity.json my-activity.json   # fill it in
 python3 tools/validate_contribution.py my-activity.json --preview
 ```
 
-The checker reports each problem with the field and a fix. Try it on the [deliberately broken example](activities/broken/EX-002-broken.json): it reports a reused ID, an unknown topic, a topic name that doesn't match its ID, swapped ages, a missing file, no sources, no licence and a claimed child test with no date or reviewer.
+The checker accepts up to 4,300 digits per whole number unless your Python installation sets a lower limit. It reports each problem with the field and a fix. Try it on the [deliberately broken example](activities/broken/EX-002-broken.json): it reports a reused ID, an unknown topic, a topic name that doesn't match its ID, swapped ages, a missing file, no sources, no licence and a claimed child test with no date or reviewer.
 
 It also rejects any field the format doesn't have, at any depth, and any value of the wrong kind, and gives the exact place: `task.scores`, `concepts[0].id`.
 

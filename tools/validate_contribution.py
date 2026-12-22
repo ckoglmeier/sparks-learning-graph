@@ -460,6 +460,16 @@ def no_repeats(pairs):
     return out
 
 
+# Match the default Python 3.11+ conversion limit on older interpreters too.
+MAX_INTEGER_DIGITS = 4300
+
+
+def contribution_integer(token):
+    if len(token.lstrip('-')) > MAX_INTEGER_DIGITS:
+        raise NotJson(f'contains a whole number with more than {MAX_INTEGER_DIGITS} digits. Use a shorter number.')
+    return int(token)
+
+
 def no_constant(word):
     raise NotJson(f'contains {word}, which is not valid JSON. Use an ordinary number.')
 
@@ -468,7 +478,8 @@ def validate(path, topics, edges, known_dirs):
     path = pathlib.Path(path).resolve()
     r = Report()
     try:
-        rec = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=no_repeats, parse_constant=no_constant)
+        rec = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=no_repeats,
+                         parse_constant=no_constant, parse_int=contribution_integer)
     except FileNotFoundError:
         r.bad('file', 'was not found.')
         return None, r
@@ -487,7 +498,7 @@ def validate(path, topics, edges, known_dirs):
     except json.JSONDecodeError as e:
         r.bad('file', f'is not valid JSON ({e.msg} at line {e.lineno}, column {e.colno}). Check for a missing comma or quote there.')
         return None, r
-    except ValueError:  # Python 3.11 and later will not read a whole number with thousands of digits
+    except ValueError:  # The interpreter may have a stricter integer conversion limit.
         r.bad('file', 'contains a number with too many digits to read. Use an ordinary number.')
         return None, r
     if not isinstance(rec, dict):
