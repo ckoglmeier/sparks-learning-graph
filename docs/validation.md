@@ -1,5 +1,13 @@
 # Release validation
 
+## Candidate 0.1.0-rc.4 — prepared 22 December 2026
+
+Not yet published. Repeats every rc.3 check below on the same graph data, plus checks for blank text in contributions, written first and seen to fail on rc.3: thirteen kinds of blank text in every text field of a full record of each kind, the messages from the real command, and text in other alphabets and with ordinary spacing, which still passes.
+
+A schema tool on its own is slightly more lenient than the checker: it rejects spaces, but not text made only of zero-width characters.
+
+The rc.3 limits still apply.
+
 ## Candidate 0.1.0-rc.3 — prepared 22 December 2026
 
 Not yet published. Repeats every rc.2 check below on the same graph data, plus checks for the two fixes in the changelog, each written first and seen to fail on rc.2:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.4 — candidate prepared 22 December 2026 (not yet published)
+
+One fix to the unpublished rc.3 after a second independent review. The topics, connections and teaching records are the same.
+
+- `tools/validate_contribution.py` treats text made only of spaces, tabs, line breaks or invisible characters as empty, in every required field of all four contribution kinds, including source titles and claims. It names the exact field and says what to write there. Ordinary spacing and line breaks inside text are kept. The activity schema now asks for at least one visible character in the same fields.
+
 ## 0.1.0-rc.3 — candidate prepared 22 December 2026 (not yet published)
 
 Fixes to the unpublished rc.2 after an independent review. The topics, connections and teaching records are the same.
