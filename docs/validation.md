@@ -1,5 +1,18 @@
 # Release validation
 
+## Candidate 0.1.0-rc.2 — prepared 21 December 2026
+
+Not yet published. Local checks on macOS with Python 3.9.6 and Node 26:
+
+- **Data:** 1,928 topics, 4,053 dependencies and 1,928 teaching records. The release checker passes: schemas, references, prerequisite DAG, manifest checksums and counts, topic bindings, historical source hashes and the public boundary. The Sparks extension check confirms every original Marble topic, teaching claim and inherited connection is unchanged apart from the reviewed additions. Seeded tamperings are rejected by both checks: edited inherited reason or topic, dropped new link, cycle, dangling prerequisite.
+- **Explorer toolkit:** search cases shared by Python and JavaScript; every topic has a printable guide; related ideas never repeat a topic’s own prerequisites. Rendered checks cover desktop, phone, keyboard, no-WebGL, reduced motion and Letter and A4 printing.
+- **Developer examples:** both quick starts print the same expected output, from any folder and from the extracted archive. The fictional activity passes the checker and the JSON Schema. The broken example and seeded mistakes fail with the field and the fix. The embed page opens from disk with only local requests.
+- **Archive:** two builds and a build from a fresh clone are byte-identical. The archive folder and file dates come from the manifest. After extraction, all checks above pass from the archive alone.
+
+Limits: no hosted CI run, no learner-efficacy testing and no new formal standards coverage. The seven proposed links for the energy-reserve concept are recorded for review and are not yet confirmed by CK.
+
+## Earlier candidate 0.1.0-rc.1
+
 Candidate: **0.1.0-rc.1**, prepared 24 November 2026. Local validation used Python 3.9.6 with jsonschema 4.25.1 and the pinned upstream Node authoring toolchain. GitHub Actions is configured for Python 3.12; the workflow checks each public push; consult the repository Actions history for hosted results.
 
 ## Completed checks
