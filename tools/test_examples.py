@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Developer examples and contribution checks work offline and agree with each other."""
+import collections
 import copy
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -195,6 +197,112 @@ class Validator(unittest.TestCase):
                     if not schema.is_valid(rec):
                         self.assertTrue(problems, (path, str(rec)[:80]))
         self.assertGreater(tried, 800)
+
+    # Spaces, tabs, line breaks, Unicode spaces, and characters that print as nothing.
+    BLANKS = [' ', '   ', '\t', '\n', '\r\n \t', '\u00a0', '\u2003\u2009', '\u3000', '\u2028', '\u200b', '\ufeff', '\u2800', '\u3164']
+
+    def full_records(self):
+        """One passing record of each kind, with every optional text field filled in."""
+        activity = json.loads(FICTIONAL.read_text())
+        activity['materials'][0]['note'] = 'Any size.'
+        activity['safety'] = ['Stay beside the water.']
+        activity['review'][0].update(kind='desk', status='done', date='2026-12-22', by='Example reviewer', notes='Read once.')
+        misconception = json.loads((ROOT / 'examples/contributions/misconception-floating.json').read_text())
+        misconception['reteachPrerequisiteId'] = 'mt_CDa5AVakLE'
+        connection = json.loads((ROOT / 'examples/contributions/connection-strength.json').read_text())
+        explanation = {'schemaVersion': 1, 'kind': 'explanation', 'topicId': misconception['topicId'], 'audience': 'child',
+                       'text': 'A boat pushes water aside.\nThe water pushes back.', 'sources': copy.deepcopy(misconception['sources']),
+                       'author': 'Example author', 'license': 'CC-BY-SA-4.0'}
+        for rec in (misconception, connection, explanation):
+            rec['sources'] = [rec['sources'][0], dict(rec['sources'][0], url='https://example.org/page')]
+        return {'activity': activity, 'misconception': misconception, 'connection': connection, 'explanation': explanation}
+
+    def test_blank_text_is_rejected_in_every_required_field_of_every_kind(self):
+        optional = {'materials[0].note', 'review[0].notes'}
+        tried = collections.Counter()
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d) / 'raft'
+            shutil.copytree(FICTIONAL.parent, folder)
+            p = folder / 'activity.json'
+            for kind, base in self.full_records().items():
+                p.write_text(json.dumps(base))
+                self.assertEqual(self.check(p, [pathlib.Path(d) / 'none']).problems, [], kind)
+                for field, _ in list(vc.walk_strings(base)):
+                    for blank in self.BLANKS:
+                        rec = copy.deepcopy(base)
+                        keys = [int(k) if k.isdigit() else k for k in re.findall(r'[A-Za-z]+|\d+', field)]
+                        at = rec
+                        for k in keys[:-1]:
+                            at = at[k]
+                        at[keys[-1]] = blank
+                        p.write_text(json.dumps(rec))
+                        problems = self.check(p, [pathlib.Path(d) / 'none']).problems
+                        tried[kind] += 1
+                        with self.subTest(kind=kind, field=field, blank=ascii(blank)):
+                            if field in optional:
+                                self.assertEqual(problems, [])
+                                continue
+                            said = [m for f, m in problems if f == field]
+                            self.assertEqual(len(said), 1, problems)
+                            self.assertGreater(len(said[0].split()), 3, 'says what to do')
+        self.assertEqual(set(tried), {'activity', 'misconception', 'connection', 'explanation'})
+        self.assertGreater(sum(tried.values()), 700)
+
+    def test_blank_text_is_explained_on_the_command_line(self):
+        records = self.full_records()
+        cases = [('misconception', 'author', 'only spaces'), ('misconception', 'pattern', 'the way a child would say it'),
+                 ('misconception', 'sources[1].title', 'Name the publication'), ('misconception', 'sources[1].claim', 'what this source supports'),
+                 ('connection', 'reason', 'later idea'), ('explanation', 'text', 'only spaces'), ('explanation', 'sources[0].claim', 'what this source supports'),
+                 ('activity', 'provenance.sources[0].title', 'Name the publication'), ('activity', 'task.steps[1]', 'only spaces'),
+                 ('activity', 'materials[0].item', 'only spaces'), ('activity', 'review[0].by', 'only spaces')]
+        with tempfile.TemporaryDirectory() as d:
+            for kind, field, advice in cases:
+                for blank in (' ', '\t\n', '\u2003'):
+                    rec = copy.deepcopy(records[kind])
+                    at = rec
+                    keys = [int(k) if k.isdigit() else k for k in re.findall(r'[A-Za-z]+|\d+', field)]
+                    for k in keys[:-1]:
+                        at = at[k]
+                    at[keys[-1]] = blank
+                    with self.subTest(kind=kind, field=field, blank=ascii(blank)):
+                        code, out = self.cli(rec, d)
+                        self.assertEqual(code, 1, out)
+                        line = [l for l in out.splitlines() if l.startswith(f'  ✗ {field}: ')]
+                        self.assertEqual(len(line), 1, out)
+                        self.assertIn('only spaces', line[0])
+                        self.assertIn(advice, line[0])
+            # Two blanks in one source give two lines, not one.
+            rec = copy.deepcopy(records['misconception'])
+            rec['sources'][0].update(title=' ', claim='\t')
+            code, out = self.cli(rec, d)
+            self.assertEqual((code, out.count('  ✗ sources[0].')), (1, 2), out)
+
+    def test_ordinary_spacing_and_other_alphabets_are_kept(self):
+        records = self.full_records()
+        texts = ['  Indented, with a trailing space ', 'Line one\n\n  Line two\t(tabbed)', 'Pourquoi\u00a0?', '\u200fלמה סירות צפות?', '船はなぜ\u3000浮くの', '👩\u200d🔬 tests boats', '?']
+        with tempfile.TemporaryDirectory() as d:
+            for text in texts:
+                for kind, field in [('misconception', 'nextMove'), ('connection', 'reason'), ('explanation', 'text'), ('activity', 'changedCase')]:
+                    code, out = self.cli(dict(records[kind], **{field: text}), d)
+                    self.assertEqual(code, 0, (kind, text, out))
+            for kind, field in [('activity', 'materials[0].note'), ('activity', 'review[0].notes')]:
+                rec = copy.deepcopy(records[kind])
+                (rec['materials'][0] if 'note' == field[-4:] else rec['review'][0])[field.rsplit('.', 1)[1]] = ' '
+                self.assertEqual(self.cli(rec, d)[0], 0, field)
+
+    def test_the_schema_rejects_blank_required_text_too(self):
+        from jsonschema import Draft202012Validator
+        schema = Draft202012Validator(json.loads((ROOT / 'schema/sparks-activity-1.schema.json').read_text()))
+        base = self.full_records()['activity']
+        self.assertTrue(schema.is_valid(base))
+        for change in ({'title': '    '}, {'question': '\t' * 9}, {'changedCase': '\u3000'}, {'observe': [' ']}, {'license': '\n'}):
+            self.assertFalse(schema.is_valid(dict(base, **change)), change)
+
+    def test_text_that_cannot_be_printed_does_not_stop_the_checker(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = self.full_records()['activity']
+            rec['files'][0]['path'] = 'child\ud800.md'
+            self.assertEqual(self.cli(rec, d)[0], 1)
 
     def test_unreadable_files_are_explained(self):
         with tempfile.TemporaryDirectory() as d:

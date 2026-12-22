@@ -10,6 +10,7 @@ or a connection correction. Works offline with the graph in this folder.
 Every problem names the field and says how to fix it. Exit code 0 means no problems
 (warnings are allowed); 1 means at least one problem, including a file that could not be read.
 Fields that are not part of the format are rejected wherever they appear, so nothing about a learner slips in.
+Text made only of spaces, tabs, line breaks or invisible characters counts as empty.
 Templates are in contrib/templates/. The activity format is schema/sparks-activity-1.schema.json.
 """
 import argparse
@@ -18,6 +19,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 KINDS = ('activity', 'explanation', 'misconception', 'connection')
@@ -50,6 +52,7 @@ TYPE_NAMES = {'string': 'text', 'array': 'a list', 'object': 'an object', 'integ
 class Report:
     def __init__(self):
         self.problems, self.warnings = [], []
+        self.blanks = set()  # fields that were filled in, but only with spaces
 
     def bad(self, field, msg):
         self.problems.append((field, msg))
@@ -98,6 +101,13 @@ def type_of(value):
             return name
 
 
+def is_blank(text):
+    """True when nothing in the text can be seen: spaces of any alphabet, tabs, line breaks, control and formatting
+    characters, and the few letters that are drawn as nothing."""
+    return all(c.isspace() or c in '\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0' or '\ufe00' <= c <= '\ufe0f'
+               or unicodedata.category(c) in ('Cc', 'Cf', 'Zs', 'Zl', 'Zp') for c in text)
+
+
 def join_path(path, key):
     if isinstance(key, int):
         return f'{path}[{key}]'
@@ -113,7 +123,8 @@ def looks_personal(key):
 
 def check_shape(value, schema, r, path=''):
     """Report unexpected fields and wrong types, and return a copy without them, so later checks never meet a value
-    of the wrong kind. A list item of the wrong type becomes None, which keeps the other items' numbers right."""
+    of the wrong kind. A list item of the wrong type becomes None, which keeps the other items' numbers right.
+    Blank text becomes '', so every later check treats it as empty."""
     want = schema.get('type') or ('string' if 'enum' in schema else None)  # every list of allowed values here is text
     if want is not None:
         want = want if isinstance(want, list) else [want]
@@ -122,6 +133,9 @@ def check_shape(value, schema, r, path=''):
             found = {'number': 'a number', 'integer': 'a number', 'null': 'empty (null)'}.get(got) or TYPE_NAMES[got]
             r.bad(path, f'should be {" or ".join(TYPE_NAMES[w] for w in want)}, not {found}.' + (' Give one value in quotes, without the [ ].' if got == 'array' and 'string' in want else ''))
             return None
+    if isinstance(value, str) and value and is_blank(value):
+        r.blanks.add(path)
+        return ''
     if isinstance(value, dict) and 'properties' in schema:
         clean, allowed = {}, schema['properties']
         for k, v in value.items():
@@ -161,8 +175,8 @@ def check_limits(value, schema, r, path=''):
             bad(path, f'should be one of {", ".join(schema["enum"])}.')
         if isinstance(value, str):
             if not value and schema.get('minLength'):
-                bad(path, 'is empty.')
-            elif len(value) < schema.get('minLength', 0):
+                bad(path, 'is empty. ' + ('Write it, or remove this entry.' if path.endswith(']') else 'Fill it in.'))
+            elif len(value.strip()) < schema.get('minLength', 0):
                 bad(path, f'is too short. Use at least {schema["minLength"]} characters.')
             elif len(value) > schema.get('maxLength', len(value)):
                 bad(path, f'is too long. Use at most {schema["maxLength"]} characters.')
@@ -194,7 +208,7 @@ def need(rec, r, field, kind=str, nonempty=True, hint=''):
         r.bad(field, f'should be {"text" if kind is str else "a list" if kind is list else "an object" if kind is dict else kind.__name__}. {hint}'.strip())
         return None
     if nonempty and not v:
-        r.bad(field, f'is empty. {hint}'.strip())
+        r.bad(field, f'is empty. {hint or "Fill it in."}')
         return None
     return v
 
@@ -202,6 +216,9 @@ def need(rec, r, field, kind=str, nonempty=True, hint=''):
 def check_topic(r, field, tid, topics, name=None):
     if isinstance(tid, str) and PLACEHOLDER.search(tid):
         return False  # already reported as template text
+    if tid == '':
+        r.bad(field, 'is empty. Search for the idea with the explorer (explorer/index.html) or examples/quickstart.py and copy its ID, which starts with mt_.')
+        return False
     if not isinstance(tid, str) or tid not in topics:
         r.bad(field, f'{tid!r} is not a topic in this graph. Search for the idea with the explorer '
                      '(explorer/index.html) or examples/quickstart.py and copy its ID, which starts with mt_.')
@@ -228,7 +245,9 @@ def check_sources(rec, r, key='sources', field=None):
         if not s.get('claim'):
             r.bad(f'{field}[{i}].claim', 'is missing. Say in one sentence what this source supports.')
         url = s.get('url')
-        if url is not None and not re.match(r'^https?://[^\s/]+\.[^\s]+$', str(url)):
+        if url == '':
+            r.bad(f'{field}[{i}].url', 'is empty. Use a full https:// link or leave url out.')
+        elif url is not None and not re.match(r'^https?://[^\s/]+\.[^\s]+$', str(url)):
             r.bad(f'{field}[{i}].url', f'{url!r} is not a web address. Use a full https:// link or leave url out.')
 
 
@@ -295,7 +314,7 @@ def check_activity(rec, r, topics, path, known):
         r.bad('timeMinutes.total', 'should be the whole activity time in minutes, for example 25.')
     mats = need(rec, r, 'materials', list, hint='List what a family needs, each with item and quantity.')
     for i, m in enumerate(mats or []):
-        if not isinstance(m, dict) or not m.get('item') or not m.get('quantity'):
+        if not isinstance(m, dict) or m.get('item') is None or m.get('quantity') is None:
             r.bad(f'materials[{i}]', 'needs item and quantity, for example {"item": "paper cups", "quantity": "4"}.')
     task = need(rec, r, 'task', dict, hint='Add predict and at least two steps.')
     if task:
@@ -307,7 +326,9 @@ def check_activity(rec, r, topics, path, known):
     need(rec, r, 'evidenceLimits', list, hint='Say what completing the activity does not show.')
     for i, f in enumerate(rec.get('files') or []):
         p = (path.parent / str(f.get('path', ''))) if isinstance(f, dict) else None
-        if p is None or not f.get('path'):
+        if p is not None and f.get('path') == '':
+            r.bad(f'files[{i}].path', 'is empty. Give a path relative to this file, or remove this entry.')
+        elif p is None or not f.get('path'):
             r.bad(f'files[{i}]', 'needs a path relative to this file and a role.')
         elif pathlib.PurePosixPath(f['path']).is_absolute() or '..' in pathlib.PurePosixPath(f['path']).parts:
             r.bad(f'files[{i}].path', 'must stay inside the activity folder (no leading / and no ..).')
@@ -317,7 +338,7 @@ def check_activity(rec, r, topics, path, known):
     if prov:
         for f in ('author', 'originality'):
             if not prov.get(f):
-                r.bad(f'provenance.{f}', 'is missing.' + (' Say what is original and what is adapted, and from where.' if f == 'originality' else ''))
+                r.bad(f'provenance.{f}', 'is missing.' + (' Say what is original and what is adapted, and from where.' if f == 'originality' else ' Name who wrote it.'))
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(prov.get('created', ''))):
             r.bad('provenance.created', 'should be a date like 2026-12-21.')
         check_sources(prov, r, 'sources', 'provenance.sources')
@@ -330,7 +351,11 @@ def check_activity(rec, r, topics, path, known):
             r.bad(f'review[{i}].kind', 'should be desk, physical, child or educator.')
         if v.get('status') not in ('done', 'unrun', 'planned'):
             r.bad(f'review[{i}].status', 'should be done, unrun or planned.')
-        if v.get('status') == 'done' and not (v.get('date') and v.get('by')):
+        empty = [f for f in ('date', 'by') if v.get(f) == '']
+        if v.get('status') == 'done' and empty:
+            for f in empty:
+                r.bad(f'review[{i}].{f}', ('is empty. Give the review date, like 2026-12-21' if f == 'date' else 'is empty. Say who did the review') + ', or set status to "unrun".')
+        elif v.get('status') == 'done' and not (v.get('date') and v.get('by')):
             r.bad(f'review[{i}]', f'says the {v.get("kind")} review is done but gives no date or reviewer. Add both, or set status to "unrun".')
     if rec.get('fictional'):
         r.warn('fictional', 'is true: this is a format example, not an activity for use with children.')
@@ -487,6 +512,8 @@ def validate(path, topics, edges, known_dirs):
     # A value of the wrong type was set aside, so it now looks missing. Report it once, with its exact path.
     r.problems[before:] = [(f, m) for f, m in r.problems[before:] if not any(w == f or w.startswith((f + '.', f + '[')) for w in wrong_type)]
     check_limits(rec, schema, r)
+    # Someone looking at a field full of spaces should not be told it is missing.
+    r.problems = [(f, re.sub(r'^is (missing|empty)\.', 'is blank: it has only spaces, line breaks or invisible characters.', m) if f in r.blanks else m) for f, m in r.problems]
     return rec, r
 
 
@@ -527,6 +554,8 @@ def main(argv=None):
     ap.add_argument('--known', type=pathlib.Path, action='append',
                     help='folder of existing activities whose IDs are taken (default: examples/activities)')
     args = ap.parse_args(argv)
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')  # a character this terminal cannot show must not stop the check
     topics, edges = load_graph(args.graph)
     known_dirs = args.known or [ROOT / 'examples/activities']
     failed = 0
