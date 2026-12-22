@@ -1,5 +1,11 @@
 # Release validation
 
+## Candidate 0.1.0-rc.5 — prepared 22 December 2026
+
+Not yet published. Repeats every rc.4 check below on the same graph data. New checks, each seen to fail on the code before its fix: twenty-two kinds of blank text in every text field of a full record of each kind, every character in Unicode's list of those drawn as nothing, half characters in every text field, and a 6,000-digit number. Mongolian text and Han text with variation selectors still pass unchanged. The checker was also run on Python 3.12 as well as 3.9.
+
+The rc.3 limits still apply.
+
 ## Candidate 0.1.0-rc.4 — prepared 22 December 2026
 
 Not yet published. Repeats every rc.3 check below on the same graph data, plus checks for blank text in contributions, written first and seen to fail on rc.3: thirteen kinds of blank text in every text field of a full record of each kind, the messages from the real command, and text in other alphabets and with ordinary spacing, which still passes.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-rc.5 — candidate prepared 22 December 2026 (not yet published)
+
+Fixes to the contribution checker in the unpublished rc.4 after a third independent review. The topics, connections and teaching records are the same.
+
+- `tools/validate_contribution.py` also treats text as empty when it holds only variation selectors (including the supplementary and Mongolian ones) or any other character Unicode says to draw as nothing. The same characters inside visible text are kept.
+- Half of a character, such as a cut-off emoji, is reported with its field. It used to pass, though it cannot be saved as UTF-8.
+- A number with thousands of digits is explained. It used to crash the checker on Python 3.11 and later.
+
 ## 0.1.0-rc.4 — candidate prepared 22 December 2026 (not yet published)
 
 One fix to the unpublished rc.3 after a second independent review. The topics, connections and teaching records are the same.
