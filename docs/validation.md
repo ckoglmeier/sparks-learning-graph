@@ -1,5 +1,9 @@
 # Release validation
 
+## Candidate 0.1.0-rc.9 — prepared 22 December 2026
+
+Selection checks cover all six guides without a recommended start, including resource warnings. Local browser checks compare the picker, printed guide and reopened shared URL. The source teaching records are unchanged.
+
 ## Candidate 0.1.0-rc.8 — prepared 22 December 2026
 
 Guide routing checks distinguish topic anchors from the surrounding guide, preserve modified clicks and cover other controls. Local browser checks exercise real clicks with intercepted print and sharing APIs. No teaching records changed.

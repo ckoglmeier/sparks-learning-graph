@@ -10,7 +10,7 @@
     {"id": "mt_MRQcEvyPJv", "role": "supporting", "nameAtPin": "Did it happen as predicted?"}
   ],
   "priorKnowledge": ["Has seen some things float and some sink in a bowl of water."],
-  "graph": {"revision": "0.1.0-rc.8"},
+  "graph": {"revision": "0.1.0-rc.9"},
   "ageEstimate": {"min": 6, "max": 9},
   "timeMinutes": {"setup": 10, "total": 25},
   "materials": [

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.9 — local candidate prepared 22 December 2026
+
+Guides without a recommended starting activity open in Discussion. Choose an activity or return to Discussion, even with a single activity. Shared links omit unknown activity IDs and IDs from other topics.
+
 ## 0.1.0-rc.8 — local candidate prepared 22 December 2026
 
 Only topic links switch guides. Print, Share and ordinary links now keep their own actions. Share resolves relative links to complete URLs for the selected activity.

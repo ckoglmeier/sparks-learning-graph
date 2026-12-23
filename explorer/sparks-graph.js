@@ -285,7 +285,8 @@ make makes made idea ideas`.split(/\s+/));
     const notes = [];
     if (g.review) notes.push(`<div class="sg-review"><p class="sg-label">Reviewed starting point</p><p>${esc(g.review.note)}</p></div>`);
     for (const f of g.flags) notes.push(`<p class="sg-flag" data-flag="${esc(f.code)}">${esc(f.note)}</p>`);
-    const switcher = controls && acts.length > 1 ? `<label class="sg-switch no-print">Choose an activity <select data-activity>${acts.map((a, i) => `<option value="${esc(a.id)}"${act && a.id === act.id ? ' selected' : ''}>${i + 1}. ${esc(a.title)}${a.screen ? ' (screen)' : ''}${a.missing ? ' (files not included)' : ''}</option>`).join('')}</select></label>` : '';
+    const discussion = !g.start ? `<option value=""${act ? '' : ' selected'}>Discussion</option>` : '';
+    const switcher = controls && (acts.length > 1 || (acts.length === 1 && !g.start)) ? `<label class="sg-switch no-print">Choose an activity <select data-activity>${discussion}${acts.map((a, i) => `<option value="${esc(a.id)}"${act && a.id === act.id ? ' selected' : ''}>${i + 1}. ${esc(a.title)}${a.screen ? ' (screen)' : ''}${a.missing ? ' (files not included)' : ''}</option>`).join('')}</select></label>` : '';
     const mainErr = g.misconceptions[0];
     const actions = controls ? `<div class="sg-actions no-print"><button type="button" class="sg-btn" data-guide-print>Print this guide</button> ${shareUrl ? `<button type="button" class="sg-btn sg-quiet" data-guide-share data-url="${esc(shareUrl)}">Share link</button>` : ''} <span class="sg-status" role="status" aria-live="polite"></span></div>` : '';
 
@@ -315,7 +316,7 @@ make makes made idea ideas`.split(/\s+/));
     <${H(2)}>${esc(act.title)}</${H(2)}> ${tags(act)}
     <p>Read through the steps first. Give the learner the task in your own words and save explanations until they have tried it.</p>
     <ol>${act.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-  </div>` : '<p>These activities need a screen or extra files. Start with a conversation about the topic.</p>'}
+  </div>` : '<div class="sg-discussion"><p class="sg-label">Discussion</p><p>Start with a conversation about the topic. Ask what the learner already knows and what they would like to find out.</p></div>'}
   ${g.predict ? `<div class="sg-prediction"><p class="sg-label">${g.id === 'mt_Y9k86G8BBT' && act?.id !== paperDrop ? 'Optional paper comparison' : 'Discuss their prediction'}</p><p>${esc(g.predict)}</p></div>` : ''}
   ${g.question ? `<p class="sg-label">Learning goal</p><p>${esc(g.question)}</p>` : ''}
   ${g.check.probe.length ? `<p class="sg-label">Questions and coaching notes</p>${list(g.check.probe)}` : ''}

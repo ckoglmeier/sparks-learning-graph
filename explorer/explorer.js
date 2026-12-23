@@ -51,7 +51,7 @@
       const form = el.querySelector('form'), input = form.q, status = el.querySelector('.sgx-status');
       const resultsEl = el.querySelector('.sgx-results'), guideEl = el.querySelector('.sgx-guide');
       const href = topicHref || ((tid) => { const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('topic', tid); return u.href; });
-      let current = null, activity = null;
+      let current = null;
 
       function setUrl(params) {
         if (!syncUrl) return;
@@ -97,7 +97,7 @@
 
       async function open(tid, { focus = true, act = null } = {}) {
         if (!graph.topic(tid)) { guideEl.innerHTML = `<p class="sgx-error" role="alert">No topic has the ID <code>${esc(tid)}</code>. It may have been renamed in a newer version of the graph. Search for it by name instead.</p>`; return; }
-        current = tid; activity = act;
+        current = tid;
         guideEl.innerHTML = `<p class="sgx-loading" role="status">Loading the teaching guide…</p>`;
         let g;
         try { g = await graph.guide(tid); } catch (err) {
@@ -106,19 +106,27 @@
         if (current !== tid) return;
         const browseAll = resultsEl.querySelector('.sgx-browse-all');
         if (browseAll && !input.value.trim()) browseAll.open = false;
-        draw(g);
-        setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value, topic: tid, activity: act && act !== g.start ? act : null });
+        draw(g, act);
         el.querySelectorAll('.sgx-item').forEach((a) => { const on = a.dataset.topic === tid; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
         if (focus) guideEl.querySelector('.sg-title')?.focus();
         if (focus && guideEl.getBoundingClientRect().top < 0) guideEl.scrollIntoView({ block: 'start' });
       }
-      function draw(g) {
-        guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: syncUrl || topicHref ? href(g.id) + (activity && activity !== g.start ? '&activity=' + encodeURIComponent(activity) : '') : '', version: graph.version, h: heading });
+      function draw(g, requested) {
+        // Only a non-default choice belonging to this guide needs a URL parameter.
+        const activity = requested && requested !== g.start && g.activities.some(a => a.id === requested)
+          ? requested : null;
+        setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value, topic: g.id, activity });
+        guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: syncUrl || topicHref ? href(g.id) + (activity ? '&activity=' + encodeURIComponent(activity) : '') : '', version: graph.version, h: heading });
         guideEl.dataset.topic = g.id;
         if (onGuide) { try { onGuide(guideEl, g); } catch (err) { console.warn('onGuide failed:', err); } }
       }
       SG.bindGuide(guideEl, {
-        onActivity: async (act) => { activity = act; const g = await graph.guide(current); draw(g); setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value, topic: current, activity: act !== g.start ? act : null }); guideEl.querySelector('[data-activity]')?.focus(); },
+        onActivity: async (act) => {
+          const g = await graph.guide(current);
+          if (g.id !== current) return;
+          draw(g, act);
+          guideEl.querySelector('[data-activity]')?.focus();
+        },
         onTopic: (tid) => open(tid),
       });
 

@@ -174,3 +174,28 @@ test('guide routing handles only unmodified topic links inside the topic contain
   assert.equal(await click(anchor), true);
   assert.deepEqual(visits, ['next']);
 });
+
+test('discussion is a real choice even with one activity and retains resource warnings', async () => {
+  let count = 0;
+  for (const t of graph.topics()) {
+    const g = await graph.guide(t.id);
+    if (g.start) continue;
+    count++;
+    for (const id of [null, 'unknown', ...g.activities.map(a => a.id)]) {
+      const html = SparksGraph.renderGuide(g, {activityId: id});
+      const options = [...html.matchAll(/<option value="([^"]*)"( selected)?>(.*?)<\/option>/g)];
+      assert.equal(options.length, g.activities.length + 1, t.id);
+      assert.equal(options[0][3], 'Discussion');
+      const act = g.activities.find(a => a.id === id);
+      assert.deepEqual(options.filter(m => m[2]).map(m => m[1]), [act?.id || '']);
+      if (act) {
+        assert.ok(html.includes('data-activity-id="' + id + '"'));
+        assert.match(html, /Uses a screen or app|Refers to files not included/);
+      } else {
+        assert.doesNotMatch(html, /data-activity-id=/);
+        assert.match(html, /class="sg-discussion"/);
+      }
+    }
+  }
+  assert.equal(count, 6);
+});
