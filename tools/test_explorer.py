@@ -74,6 +74,33 @@ class ExplorerData(unittest.TestCase):
         self.assertEqual(g.search('slow changes')['results'][0]['id'], 'mt_earth')
         self.assertEqual(g.search('slow')['results'][0]['id'], 'mt_earth')
 
+    def test_resource_warnings(self):
+        for words in ['No voting simulation is required', 'Draw a virtual image',
+                      'Explain drag and lift', 'Slide the screen on an optical bench',
+                      'Optional interactive version: drag a slider', 'Turn off a dripping tap',
+                      'Use a paper diagram instead of a simulation']:
+            self.assertFalse(build_explorer_data.mentions_digital_tool(words), words)
+        for words in ['Use the simulation to model tides', 'Drag the slider on-screen',
+                      'Tap the button in the app', 'Using a draggable optical-bench model']:
+            self.assertTrue(build_explorer_data.mentions_digital_tool(words), words)
+        mixed = [dict(screen=True, missing=False), dict(screen=False, missing=True)]
+        warning = build_explorer_data.file_warning(mixed)
+        self.assertIn('Some activities', warning)
+        self.assertNotIn('screen', warning)
+        self.assertIn('All activities', build_explorer_data.file_warning([mixed[1]]))
+        self.assertIsNone(build_explorer_data.file_warning([mixed[0]]))
+
+    def test_discussion_resources(self):
+        records = [self.graph.guide(t['id']) for t in self.topics]
+        guides = [g for g in records if not g['start']]
+        self.assertEqual(len(guides), 6)
+        for g in guides:
+            for a in g['activities']:
+                self.assertEqual(a['missing'], g['id'] in {'mt_Ns6Jw8Q4rB','mt_7pFq2NwV8s'})
+                self.assertEqual(a['screen'], a['id'] == 'activity_0e3211addbc798e49fa32c48', a['title'])
+        for g in records:
+            self.assertFalse(any('Every recorded activity uses' in f['note'] for f in g['flags']))
+
     def test_guides_are_complete_and_links_resolve(self):
         ids = {t['id'] for t in self.topics}
         starts = related_guides = 0
@@ -85,7 +112,7 @@ class ExplorerData(unittest.TestCase):
                 starts += 1
                 self.assertIn(g['start'], {a['id'] for a in g['activities']})
             else:
-                self.assertTrue(any(f['code'] == 'no-hands-on-activity' for f in g['flags']), t['id'])
+                self.assertTrue(any(f['code'] == 'discussion-start' for f in g['flags']), t['id'])
             for link in g['background'] + g['next'] + g['related']:
                 self.assertIn(link['id'], ids)
             # Related ideas only fill an empty next step, never repeat the topic or its own links.

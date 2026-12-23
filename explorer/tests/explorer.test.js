@@ -190,7 +190,9 @@ test('discussion is a real choice even with one activity and retains resource wa
       assert.deepEqual(options.filter(m => m[2]).map(m => m[1]), [act?.id || '']);
       if (act) {
         assert.ok(html.includes('data-activity-id="' + id + '"'));
-        assert.match(html, /Uses a screen or app|Refers to files not included/);
+        assert.equal(html.includes('Mentions a digital tool'), act.screen);
+        assert.equal(html.includes('Refers to files not included'), act.missing);
+        assert.doesNotMatch(html, /Every recorded activity uses a screen/);
       } else {
         assert.doesNotMatch(html, /data-activity-id=/);
         assert.match(html, /class="sg-discussion"/);

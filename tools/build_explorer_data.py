@@ -30,9 +30,36 @@ from sparks_graph import normalize, stem, tokens, shard_of as _shard  # noqa: E4
 # Field weights: name, reviewed alias, prompt, activity title, description and evidence, misconception.
 FIELDS = ['name', 'alias', 'prompt', 'activity', 'text', 'misconception']
 
-# Words in learner actions that mean an activity needs a screen, an app or the game.
-SCREEN = re.compile(r'\b(drag|drags|dragging|tap|taps|click|clicks|screen|on-screen|onscreen|slider|sliders|'
+# Keep the established starting choices stable. This broad filter is not a resource label.
+START_CAUTION = re.compile(r'\b(drag|drags|dragging|tap|taps|click|clicks|screen|on-screen|onscreen|slider|sliders|'
                     r'simulation|simulator|interactive|virtual|button|buttons)\b', re.I)
+# Label digital instructions, not isolated terms such as drag, virtual, tap or screen.
+DIGITAL = re.compile(
+    r'\b(?:on-?screen|touchscreen|draggable|tappable|clickable|tap-to-reveal|click-to-reveal|drag-and-drop|'
+    r'tablet computer|(?:approved|digital) tablet|(?:virtual|interactive) (?:model|lab|map|diagram|game)|'
+    r'(?:tap|click) [^.!?;]{1,48} to (?:reveal|display|unlock)|'
+    r'(?:use|open|run|launch|using|in) (?:the |an? )?(?:online |digital |interactive )?'
+    r'(?:simulation|simulator|app|software|browser)|'
+    r'(?:drag|move|adjust) (?:the |an? )?(?:slider|dial|[a-z]+ dial)|'
+    r'(?:tap|click) (?:on )?(?:the |an? )?(?:button|icon|link))\b', re.I)
+
+
+def mentions_digital_tool(words):
+    # An optional interactive version may describe several steps after the main task.
+    main = re.split(r'\boptional interactive version\b', words, maxsplit=1, flags=re.I)[0]
+    return any(DIGITAL.search(part) and not re.search(
+        r'\b(?:optional(?:ly)?|instead of|without|not required|no need to|do not|if available)\b', part, re.I)
+        for part in re.split(r'[.!?;\n]', main))
+
+
+def file_warning(activities):
+    missing = sum(a['missing'] for a in activities)
+    if not missing:
+        return None
+    who = 'All activities' if missing == len(activities) else 'Some activities'
+    return who + ' refer to files that are not included. Check the instructions before you begin.'
+
+
 # Learner actions that point at files or study cards which are not part of the graph.
 MISSING = re.compile(r'(\b[\w./-]+\.(json|svg|html|png|pdf|csv)\b|\breports/)', re.I)
 # Learner actions that need models, cases or results an adult prepares first.
@@ -207,6 +234,7 @@ def related(tid, pre, nxt, topics, limit=6):
 def make_guide(t, r, pre, nxt, topics, review, sparks, related_ideas=()):
     flags = []
     acts = []
+    usable = []
     slugs = []
     for a in r['learn']['activities']:
         words = ' '.join(a['learnerActions']) + ' ' + a['title']
@@ -218,10 +246,11 @@ def make_guide(t, r, pre, nxt, topics, review, sparks, related_ideas=()):
         acts.append({
             'id': a['id'], 'title': title, 'steps': a['learnerActions'],
             'insight': a.get('intendedInsight', ''), 'feedback': a.get('feedback', []),
-            'sources': a.get('sourceIds', []), 'screen': bool(SCREEN.search(words)),
+            'sources': a.get('sourceIds', []), 'screen': mentions_digital_tool(words),
             'missing': bool(MISSING.search(words)), 'prepared': bool(PREPARED.search(words)),
         })
-    usable = [a for a in acts if not a['screen'] and not a['missing']]
+        if not START_CAUTION.search(words) and not acts[-1]['missing']:
+            usable.append(acts[-1])
     start = None
     if review and review.get('startActivityId'):
         start = review['startActivityId']
@@ -230,12 +259,12 @@ def make_guide(t, r, pre, nxt, topics, review, sparks, related_ideas=()):
     if slugs:
         flags.append({'code': 'internal-activity-title',
                       'note': 'Some activity titles in this record were internal labels and are shown here as plain words. Check the wording before printing.'})
-    if any(a['missing'] for a in acts):
-        flags.append({'code': 'refers-to-missing-material',
-                      'note': 'An activity refers to study files that are not part of the graph. It is not offered as the starting activity.'})
-    if not usable:
-        flags.append({'code': 'no-hands-on-activity',
-                      'note': 'Every recorded activity uses a screen or app. Start with the question below instead, and check the activities before using them.'})
+    warning = file_warning(acts)
+    if warning:
+        flags.append({'code': 'refers-to-missing-material', 'note': warning})
+    if not start:
+        flags.append({'code': 'discussion-start',
+                      'note': 'Start with a discussion or choose an activity below.'})
     if r.get('confidence') == 'low':
         flags.append({'code': 'low-confidence', 'note': 'The source record is marked low confidence. Check the explanation before teaching it.'})
     a = r['assess']

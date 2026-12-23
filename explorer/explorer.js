@@ -51,7 +51,7 @@
       const form = el.querySelector('form'), input = form.q, status = el.querySelector('.sgx-status');
       const resultsEl = el.querySelector('.sgx-results'), guideEl = el.querySelector('.sgx-guide');
       const href = topicHref || ((tid) => { const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('topic', tid); return u.href; });
-      let current = null;
+      let current = null, selectedActivity = null;
 
       function setUrl(params) {
         if (!syncUrl) return;
@@ -115,6 +115,7 @@
         // Only a non-default choice belonging to this guide needs a URL parameter.
         const activity = requested && requested !== g.start && g.activities.some(a => a.id === requested)
           ? requested : null;
+        selectedActivity = activity;
         setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value, topic: g.id, activity });
         guideEl.innerHTML = SG.renderGuide(g, { activityId: activity, topicHref: href, shareUrl: syncUrl || topicHref ? href(g.id) + (activity ? '&activity=' + encodeURIComponent(activity) : '') : '', version: graph.version, h: heading });
         guideEl.dataset.topic = g.id;
@@ -134,8 +135,9 @@
         e.preventDefault();
         showResults();
         const first = resultsEl.querySelector('.sgx-item');
-        setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value });
         if (first) open(first.dataset.topic);
+        else setUrl({ q: input.value.trim(), subject: form.subject.value, age: form.age.value,
+          topic: current, activity: selectedActivity });
       });
       let timer = null;
       input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(showResults, 120); });

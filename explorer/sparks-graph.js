@@ -280,13 +280,13 @@ make makes made idea ideas`.split(/\s+/));
     const prompt = activityQuestions.get(act?.id) || before;
     const sourceName = new Map(g.sources.map((s, i) => [s.id, i + 1]));
     const link = (l) => `<li><a href="${esc(topicHref(l.id))}" data-topic="${esc(l.id)}">${esc(l.name)}</a> <span class="sg-tag sg-${l.strength}">${{ needed: 'Needed first', helpful: 'Helpful', related: 'Related' }[l.strength] || 'Helpful'}</span>${l.reason ? `<span class="sg-reason">${esc(l.reason)}</span>` : ''}</li>`;
-    const tags = (a) => [a.screen && 'Uses a screen or app', a.missing && 'Refers to files not included', a.prepared && 'Adult prepares materials first'].filter(Boolean)
+    const tags = (a) => [a.screen && 'Mentions a digital tool', a.missing && 'Refers to files not included', a.prepared && 'Adult prepares materials first'].filter(Boolean)
       .map((t) => `<span class="sg-tag sg-warn">${t}</span>`).join(' ');
     const notes = [];
     if (g.review) notes.push(`<div class="sg-review"><p class="sg-label">Reviewed starting point</p><p>${esc(g.review.note)}</p></div>`);
     for (const f of g.flags) notes.push(`<p class="sg-flag" data-flag="${esc(f.code)}">${esc(f.note)}</p>`);
     const discussion = !g.start ? `<option value=""${act ? '' : ' selected'}>Discussion</option>` : '';
-    const switcher = controls && (acts.length > 1 || (acts.length === 1 && !g.start)) ? `<label class="sg-switch no-print">Choose an activity <select data-activity>${discussion}${acts.map((a, i) => `<option value="${esc(a.id)}"${act && a.id === act.id ? ' selected' : ''}>${i + 1}. ${esc(a.title)}${a.screen ? ' (screen)' : ''}${a.missing ? ' (files not included)' : ''}</option>`).join('')}</select></label>` : '';
+    const switcher = controls && (acts.length > 1 || (acts.length === 1 && !g.start)) ? `<label class="sg-switch no-print">Choose an activity <select data-activity>${discussion}${acts.map((a, i) => `<option value="${esc(a.id)}"${act && a.id === act.id ? ' selected' : ''}>${i + 1}. ${esc(a.title)}${a.screen ? ' (digital tool)' : ''}${a.missing ? ' (files not included)' : ''}</option>`).join('')}</select></label>` : '';
     const mainErr = g.misconceptions[0];
     const actions = controls ? `<div class="sg-actions no-print"><button type="button" class="sg-btn" data-guide-print>Print this guide</button> ${shareUrl ? `<button type="button" class="sg-btn sg-quiet" data-guide-share data-url="${esc(shareUrl)}">Share link</button>` : ''} <span class="sg-status" role="status" aria-live="polite"></span></div>` : '';
 

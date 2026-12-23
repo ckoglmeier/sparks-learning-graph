@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.10 — local candidate prepared 22 December 2026
+
+Guide warnings distinguish missing files from digital instructions. Starting activities are unchanged. A search with no matches preserves the visible topic and activity when the page reloads.
+
 ## 0.1.0-rc.9 — local candidate prepared 22 December 2026
 
 Guides without a recommended starting activity open in Discussion. Choose an activity or return to Discussion, even with a single activity. Shared links omit unknown activity IDs and IDs from other topics.

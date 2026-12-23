@@ -1,5 +1,9 @@
 # Release validation
 
+## Candidate 0.1.0-rc.10 — prepared 22 December 2026
+
+The screen field marks explicit digital cues, not a requirement. This text heuristic is separate from the starting activity filter. Checks cover missing files, optional and negated references, and subject-specific language. Empty-search checks cover the address bar, Share, reload and subsequent navigation.
+
 ## Candidate 0.1.0-rc.9 — prepared 22 December 2026
 
 Selection checks cover all six guides without a recommended start, including resource warnings. Local browser checks compare the picker, printed guide and reopened shared URL. The source teaching records are unchanged.
