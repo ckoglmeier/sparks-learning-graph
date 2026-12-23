@@ -1725,8 +1725,8 @@
     },
     {
       "path": "tools/test_release.py",
-      "bytes": 5262,
-      "sha256": "15eab8f41fbbf06315e09957a5202ffe0082b870c5b9b80eb1651692937d4aad"
+      "bytes": 5285,
+      "sha256": "8abffa1744321918e2b142d5f4450f9d34fbbdbc8ddfb2b060b08327cacaccad"
     },
     {
       "path": "tools/test_us_crosswalk.py",

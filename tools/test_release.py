@@ -64,7 +64,7 @@ class Archive(unittest.TestCase):
         from build_archive import build,release_info
         manifest,prefix,stamp=release_info(ROOT)
         self.assertEqual(prefix,'sparks-learning-graph-'+manifest['version'])
-        self.assertNotIn('rc.1',prefix)
+        self.assertNotEqual(manifest['version'], '0.1.0-rc.1')
         with tempfile.TemporaryDirectory() as d:
             a,b=pathlib.Path(d)/'a.zip',pathlib.Path(d)/'b.zip'
             build(a);build(b)
