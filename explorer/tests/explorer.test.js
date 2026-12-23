@@ -106,3 +106,49 @@ test('a missing data file fails clearly', () => {
   assert.throws(() => SparksGraph.openFolder(path.join(__dirname, 'no-such-folder')), /ENOENT/);
   assert.throws(() => SparksGraph.parseContainer('{}'), /Not a SparksGraphData file/);
 });
+
+test('prediction guidance is visible without opening details on adult print pages', async () => {
+  for (const t of graph.topics()) {
+    const g = await graph.guide(t.id);
+    if (!g.predict) continue;
+    const html = SparksGraph.renderGuide(g);
+    const [front, adult] = html.split('<section class="sg-adult"');
+    const prediction = SparksGraph.escapeHtml(g.predict);
+    assert.ok(!front.includes(prediction), t.id);
+    assert.ok(adult.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '').includes(prediction), t.id);
+  }
+});
+
+test('mixed source fields stay on the adult side for every activity and fallback', async () => {
+  const esc = SparksGraph.escapeHtml;
+  for (const t of graph.topics()) {
+    const g = await graph.guide(t.id);
+    for (const a of [null, ...g.activities]) {
+      const [front, adult] = SparksGraph.renderGuide(g, {activityId:a?.id}).split('<section class="sg-adult"');
+      const selected = a || g.activities.find(x=>x.id===g.start);
+      assert.doesNotMatch(front, /listen for|answer:|diagnostic tell|6a − b|equal perpendicular distance/i, t.id);
+      for (const text of [g.question, g.description, ...g.check.probe, ...(selected?.steps || [])]) {
+        if (!text) continue;
+        assert.ok(adult.includes(esc(text)), t.id + ' missing adult instructions');
+        if (text.length > 32) assert.ok(!front.includes(esc(text)), t.id + ' leaked: ' + text);
+      }
+    }
+  }
+});
+
+test('each Air Resistance choice asks its own question before the experiment', async () => {
+  const g = await graph.guide('mt_Y9k86G8BBT');
+  const prompts = new Set();
+  for (const a of g.activities) {
+    const html = SparksGraph.renderGuide(g, {activityId:a.id});
+    const learner = html.split('<section class="sg-learner"')[1].split('</section>')[0];
+    if (a.id === 'activity_32b968dacf242c464eaff780') {
+      assert.match(learner, /If you drop/);
+      assert.match(learner, /two identical sheets/);
+    } else assert.doesNotMatch(learner, /crumpled|flat sheet/i);
+    const prompt = learner.match(/Before you start<\/p>\s*<p>(.*?)<\/p>/)[1];
+    assert.match(prompt, /\?/);
+    prompts.add(prompt);
+  }
+  assert.equal(prompts.size, 4);
+});

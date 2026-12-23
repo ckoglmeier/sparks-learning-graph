@@ -74,8 +74,10 @@ def known_activity_ids(dirs, skip):
             if p.resolve() == skip or 'broken' in p.relative_to(d).parts:
                 continue  # deliberately broken examples never reserve an ID
             try:
-                rec = json.loads(p.read_text())
-            except (ValueError, OSError):
+                # Only string IDs matter here. Reserve them even if a numeric
+                # field exceeds this interpreter's integer conversion limit.
+                rec = json.loads(p.read_text(encoding='utf-8'), parse_int=lambda _: None)
+            except (ValueError, OSError, RecursionError):
                 continue
             if isinstance(rec, dict) and rec.get('kind') == 'activity' and isinstance(rec.get('id'), str):
                 seen.setdefault(rec['id'], p)

@@ -327,6 +327,23 @@ class Validator(unittest.TestCase):
                         with self.subTest(kind=kind, field=field, text=ascii(text)):
                             self.assertIn(field, [f for f, _ in self.check(p).problems])
 
+    def test_known_activity_reserves_id_even_with_oversized_numbers(self):
+        with tempfile.TemporaryDirectory() as d:
+            known = pathlib.Path(d) / 'known.json'
+            activity = self.full_records()['activity']
+            activity['timeMinutes']['total'] = 'DURATION'
+            for digits in (4300, 4301, 6000):
+                with self.subTest(digits=digits):
+                    known.write_text(json.dumps(activity).replace('"DURATION"', '9' * digits))
+                    result = run(sys.executable, '-I', str(ROOT / 'tools/validate_contribution.py'),
+                                 str(FICTIONAL), '--known', d, cwd=d)
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertIn('already used', result.stdout)
+                    self.assertIn('known.json', result.stdout)
+                    self.assertNotIn('Traceback', result.stderr)
+            known.write_text('{"kind":"activity","id":123,"other":' + '9' * 6000 + '}')
+            self.assertEqual(vc.known_activity_ids([d], FICTIONAL), {})
+
     def test_numbers_too_long_to_read_are_explained(self):
         activity = self.full_records()['activity']
         with tempfile.TemporaryDirectory() as d:

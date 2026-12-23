@@ -238,12 +238,46 @@ make makes made idea ideas`.split(/\s+/));
   const agesText = (a) => (a && a[0] != null ? `Suggested ages ${a[0]}–${a[1]}` : '');
   const list = (items, cls = '') => (items && items.length ? `<ul${cls ? ` class="${cls}"` : ''}>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
 
+  // Source steps, assessment prompts and probes mix directions with answers.
+  // Only independently worded questions go on the learner's sheet. Keep the
+  // complete original lesson together on the adult pages, including in print.
+  const paperDrop = 'activity_32b968dacf242c464eaff780';
+  const activityQuestions = new Map([
+    [paperDrop, 'If you drop two identical sheets of paper from the same height, one flat and one crumpled into a ball, could they land together? Which do you think will land first, if either? Explain your guess before trying it.'],
+    ['activity_108be9895bac5c6d49605364', 'If you widen the falling object in the simulation, what do you think will happen to the arrows as it falls? Sketch your prediction, then run the simulation.'],
+    ['activity_53006d6ac35d2927ac9bfe98', 'Which parachute do you think will take longest to land? Put them in order and draw an arrow to show which way the air pushes.'],
+    ['activity_b72eec7389162ecbc8e4b1e1', 'How would you change a parachute to slow a fall? Would the same change help on the Moon? Explain why.'],
+    ['activity_56a1511768c0391d8f96ab99', 'How would you simplify 4a − b + 2a? Circle the terms you would combine. How could you check that your new expression has the same value?'],
+    ['activity_97977192d4bc3b36826de182', 'Draw the missing wing of a butterfly on squared paper. Where should the other wingtip go? How could you check your drawing with a fold?'],
+    ['activity_bc7016b97a604d9e', 'Which of the models do you think can tilt farther before it tips? Sketch your choice and explain how you would compare them.'],
+    ['activity_dc2bdb5f448b4cd3', 'Two ramps reach the same height. Which do you think will need a harder push? Which way will you travel farther?'],
+    ['activity_f5ace8024b884fca', 'Compare a machine that controls its depth with a door sensor that plays a tune. What does each measure, and what happens to that measurement after the machine acts?'],
+    ['activity_58d6ae97f4893fba1bdb0c4e', 'How could you tell whether a toy car rolls farther on a rough or a smooth ramp? Plan two runs and mark what you will keep the same.'],
+    ['activity_aab213a4e34722fc', 'You have ten tokens. The trip out costs two, the job three and the trip home three. Can you keep two spare? What if the trip home costs four? Show both plans.'],
+    ['activity_714f35f64865683b', 'Your adult will shape the same piece of material into a lump and then a bowl. What do you think each shape will do in water? Draw both guesses before you watch.'],
+    ['activity_e62607791926323c', 'Does every bowl float? How could you test your idea?']
+  ]);
+  const reflection = new Map([
+    ['Science', ['What do you expect to observe? Draw or describe it before you try.', 'Record what you noticed. What could you change to test your idea again?']],
+    ['Mathematics', ['What would you try first? Sketch a model or make an estimate.', 'Show your working. How could you check your result a different way?']],
+    ['English', ['What idea do you want to share? Choose words or a picture to show it.', 'Which words helped you most? Try explaining the idea another way.']],
+    ['History', ['What do you think happened? Name one clue you could look for.', 'Which clue supports your idea? What would you still like to find out?']],
+    ['Geography', ['What pattern do you expect to find? Draw or describe it.', 'Which features helped you decide? Compare two places.']],
+    ['Computing', ['What do you think will happen if you follow the steps in order?', 'Trace what happened. Change one step and predict the result.']],
+    ['Personal & Social Development', ['Think of a made-up situation. What choices might someone have?', 'How might each choice affect someone else? You can use imaginary people.']]
+  ]);
+
   // renderGuide(guide, {activityId, topicHref(id), shareUrl, version, headingLevel}) → HTML string.
   // Learner-facing material comes first; answers and adult notes sit in a separate section that prints on its own page.
   function renderGuide(g, { activityId = null, topicHref = (id) => '?topic=' + encodeURIComponent(id), shareUrl = '', version = null, controls = true, h = 2 } = {}) {
     const H = (n) => `h${Math.min(6, h + n)}`;
     const acts = g.activities;
     const act = acts.find((a) => a.id === activityId) || acts.find((a) => a.id === g.start) || null;
+    const [before, after] = reflection.get(g.subject) || [
+      'What would you like to find out? Show your first idea with words or a drawing.',
+      'What did you try? Show one thing you would do again or change.'
+    ];
+    const prompt = activityQuestions.get(act?.id) || before;
     const sourceName = new Map(g.sources.map((s, i) => [s.id, i + 1]));
     const link = (l) => `<li><a href="${esc(topicHref(l.id))}" data-topic="${esc(l.id)}">${esc(l.name)}</a> <span class="sg-tag sg-${l.strength}">${{ needed: 'Needed first', helpful: 'Helpful', related: 'Related' }[l.strength] || 'Helpful'}</span>${l.reason ? `<span class="sg-reason">${esc(l.reason)}</span>` : ''}</li>`;
     const tags = (a) => [a.screen && 'Uses a screen or app', a.missing && 'Refers to files not included', a.prepared && 'Adult prepares materials first'].filter(Boolean)
@@ -259,27 +293,32 @@ make makes made idea ideas`.split(/\s+/));
 <div class="sg-head">
   <p class="sg-eyebrow">${esc(g.subject)} · ${esc(g.domain)}${agesText(g.ages) ? ` · <span title="Ages are guidance, not a requirement">${agesText(g.ages)}</span>` : ''}</p>
   <${H(0)} class="sg-title" tabindex="-1">${esc(g.name)}</${H(0)}>
-  <p class="sg-desc">${esc(g.description)}</p>
   ${actions}
 </div>
-${notes.join('\n')}
 <section class="sg-learner" aria-labelledby="sg-try-${esc(g.id)}">
   <${H(1)} id="sg-try-${esc(g.id)}">Try it together</${H(1)}>
-  ${g.question ? `<div class="sg-ask"><p class="sg-label">A question to explore</p><p>${esc(g.question)}</p></div>` : ''}
-  ${switcher}
-  ${act ? `<div class="sg-activity" data-activity-id="${esc(act.id)}">
-    <${H(2)}>${esc(act.title)}</${H(2)}> ${tags(act)}
-    <p class="sg-label">Before you start</p>
-    <p>${g.id === 'mt_Y9k86G8BBT' ? 'Drop a flat sheet and a crumpled sheet of the same paper from the same height. Which do you think will land first, or will they land together? Why?' : 'What do you think will happen? Draw or write your prediction and explain why.'}</p>
-    <p class="sg-label">What to do</p>
-    <ol>${act.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-    ${g.check.probe.length ? `<p class="sg-label">Questions to ask while you work</p>${list(g.check.probe)}` : ''}
-  </div>` : `<div class="sg-activity sg-none"><p class="sg-label">Start with this question</p><p>${esc(g.question || g.description)}</p>
-    <p>None of the recorded activities works without a screen or extra files, so talk this question through first and look at the activities below before using them.</p>
-    ${g.check.probe.length ? `<p class="sg-label">Questions to ask</p>${list(g.check.probe)}` : ''}</div>`}
+  <p>Ask an adult to introduce ${act ? `activity ${acts.indexOf(act)+1}` : 'the topic'} from the adult guide. Write or draw your first idea here.</p>
+  <div class="sg-ask"><p class="sg-label">Before you start</p>
+    <p>${esc(prompt)}</p></div>
+  <div class="sg-writing" aria-hidden="true"></div>
+  <p class="sg-label">After you try</p>
+  <p>${esc(after)}</p>
+  <div class="sg-writing" aria-hidden="true"></div>
 </section>
 <section class="sg-adult" aria-labelledby="sg-adult-${esc(g.id)}">
   <${H(1)} id="sg-adult-${esc(g.id)}">For the adult</${H(1)}>
+  <p class="sg-desc">${esc(g.description)}</p>
+  ${notes.join('\n')}
+  ${switcher}
+  ${act ? `<div class="sg-activity" data-activity-id="${esc(act.id)}">
+    <p class="sg-label">Activity ${acts.indexOf(act)+1}</p>
+    <${H(2)}>${esc(act.title)}</${H(2)}> ${tags(act)}
+    <p>Read through the steps first. Give the learner the task in your own words and save explanations until they have tried it.</p>
+    <ol>${act.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+  </div>` : '<p>These activities need a screen or extra files. Start with a conversation about the topic.</p>'}
+  ${g.predict ? `<div class="sg-prediction"><p class="sg-label">${g.id === 'mt_Y9k86G8BBT' && act?.id !== paperDrop ? 'Optional paper comparison' : 'Discuss their prediction'}</p><p>${esc(g.predict)}</p></div>` : ''}
+  ${g.question ? `<p class="sg-label">Learning goal</p><p>${esc(g.question)}</p>` : ''}
+  ${g.check.probe.length ? `<p class="sg-label">Questions and coaching notes</p>${list(g.check.probe)}` : ''}
   ${act ? `<${H(2)}>What to listen for</${H(2)}><p>${esc(act.insight)}</p>` : ''}
   ${g.predict ? `<details class="sg-details"><summary>Discuss their prediction</summary><p>${esc(g.predict)}</p></details>` : ''}
   ${g.evidence.length ? `<p class="sg-label">Signs they understand</p>${list(g.evidence)}` : ''}

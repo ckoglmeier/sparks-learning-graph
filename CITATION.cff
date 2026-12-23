@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite this derivative and the Marble source identified in ATTRIBUTION.md."
 title: "Sparks Learning Graph"
 type: dataset
-version: "0.1.0-rc.6"
+version: "0.1.0-rc.7"
 authors:
   - name: "Sparks & Sprockets"
 license:

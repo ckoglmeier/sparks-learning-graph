@@ -1,5 +1,9 @@
 # Release validation
 
+## Candidate 0.1.0-rc.7 — prepared 22 December 2026
+
+Rendering checks exercise every default and selectable activity. They verify that mixed teacher material stays on the adult side and prediction notes print without expanding a disclosure. Tests cover all four Air Resistance prompts and reference IDs with 4,300, 4,301 and 6,000 digit integers. Source teaching records remain unchanged. The learner sheet is designed for adult-led use. Subject prompts are shared unless a specific activity has its own question.
+
 ## Candidate 0.1.0-rc.6 — prepared 22 December 2026
 
 The rendering test checks every guide for internal draft notes and verifies that prediction guidance stays in the adult section. The contribution test starts with a complete activity and checks durations of 4,300, 4,301 and 6,000 digits. The earlier limits on learner testing and release approval remain.

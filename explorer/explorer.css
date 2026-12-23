@@ -101,6 +101,8 @@
   .no-print, .sg-other-acts, .sg-switch { display: none !important; }
   .sg-learner, .sg-adult { border: 1px solid #999; background: none; padding: 10px 12px; }
   .sg-adult { break-before: page; }
+  .sg-writing { height: 42mm; border-bottom: 1px solid #999; }
+  .sg-prediction, .sg-ask { break-inside: avoid; }
   .sg-error, .sg-links li, .sg-activity li, .sg-ask { break-inside: avoid; }
   .sg-title { font-size: 18pt; }
   .sg-guide a { color: #000; text-decoration: none; }

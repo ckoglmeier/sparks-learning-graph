@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.7 — local candidate prepared 22 December 2026
+
+The first page is now a learner response sheet for a guided activity. An adult introduces the selected task using the full instructions on the following pages. Those pages include the original steps, assessment questions, prompts and prediction guidance, including in print. Air Resistance & Friction has four distinct questions. Existing activity IDs stay reserved even when an unrelated integer in a reference record exceeds Python’s conversion limit.
+
 ## 0.1.0-rc.6 — local candidate prepared 22 December 2026
 
 Teaching guides put prediction guidance in the adult section. Five stale review notes were removed from Sparks additions. The contribution checker limits whole numbers to 4,300 digits across Python versions, subject to stricter interpreter limits.
