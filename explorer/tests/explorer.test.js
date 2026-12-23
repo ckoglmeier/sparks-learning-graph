@@ -190,8 +190,10 @@ test('discussion is a real choice even with one activity and retains resource wa
       assert.deepEqual(options.filter(m => m[2]).map(m => m[1]), [act?.id || '']);
       if (act) {
         assert.ok(html.includes('data-activity-id="' + id + '"'));
-        assert.equal(html.includes('Mentions a digital tool'), act.screen);
-        assert.equal(html.includes('Refers to files not included'), act.missing);
+        // The collapsed list also describes other activities and their own requirements.
+        const active = html.split('<div class="sg-activity"')[1].split('</div>')[0];
+        assert.equal(active.includes('Mentions a digital tool'), act.screen);
+        assert.equal(active.includes('Refers to files not included'), act.missing);
         assert.doesNotMatch(html, /Every recorded activity uses a screen/);
       } else {
         assert.doesNotMatch(html, /data-activity-id=/);
