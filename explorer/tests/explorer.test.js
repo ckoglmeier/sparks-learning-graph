@@ -115,6 +115,7 @@ test('prediction guidance is visible without opening details on adult print page
     const [front, adult] = html.split('<section class="sg-adult"');
     const prediction = SparksGraph.escapeHtml(g.predict);
     assert.ok(!front.includes(prediction), t.id);
+    assert.equal(adult.split(prediction).length - 1, 1, t.id);
     assert.ok(adult.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '').includes(prediction), t.id);
   }
 });

@@ -320,7 +320,6 @@ make makes made idea ideas`.split(/\s+/));
   ${g.question ? `<p class="sg-label">Learning goal</p><p>${esc(g.question)}</p>` : ''}
   ${g.check.probe.length ? `<p class="sg-label">Questions and coaching notes</p>${list(g.check.probe)}` : ''}
   ${act ? `<${H(2)}>What to listen for</${H(2)}><p>${esc(act.insight)}</p>` : ''}
-  ${g.predict ? `<details class="sg-details"><summary>Discuss their prediction</summary><p>${esc(g.predict)}</p></details>` : ''}
   ${g.evidence.length ? `<p class="sg-label">Signs they understand</p>${list(g.evidence)}` : ''}
   ${act && act.feedback.length ? `<p class="sg-label">How to respond during the activity</p>${list(act.feedback)}` : ''}
   ${g.misconceptions.length ? `<${H(2)}>If they say…</${H(2)}><dl class="sg-errors">${g.misconceptions.map((e, i) => `<div class="sg-error${i ? ' sg-more' : ''}"><dt>“${esc(e.pattern)}”</dt>${e.revealedBy ? `<dd><span class="sg-label">You might notice</span> ${esc(e.revealedBy)}</dd>` : ''}<dd><span class="sg-label">Try</span> ${esc(e.response)}</dd>${e.revisit ? `<dd><span class="sg-label">Revisit</span> <a href="${esc(topicHref(e.revisit.id))}" data-topic="${esc(e.revisit.id)}">${esc(e.revisit.name)}</a></dd>` : ''}</div>`).join('')}</dl>` : ''}
