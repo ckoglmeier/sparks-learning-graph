@@ -153,3 +153,24 @@ test('each Air Resistance choice asks its own question before the experiment', a
   }
   assert.equal(prompts.size, 4);
 });
+
+test('guide routing handles only unmodified topic links inside the topic container', async () => {
+  const listeners = {}, visits = [];
+  const container = {dataset: {topic: 'current'}, addEventListener(type, fn) { listeners[type] = fn; }};
+  SparksGraph.bindGuide(container, {onTopic: id => visits.push(id)});
+  const anchor = {dataset: {topic: 'next'}};
+  async function click(link, options = {}) {
+    let cancelled = false;
+    const target = {closest(selector) {
+      if (selector === '[data-topic]') return link || container;
+      return selector === 'a[data-topic]' ? link : null;
+    }};
+    await listeners.click({target, button: 0, preventDefault() { cancelled = true; }, ...options});
+    return cancelled;
+  }
+  assert.equal(await click(null), false);
+  for (const options of [{button: 1}, {altKey: true}, {shiftKey: true}, {metaKey: true}, {ctrlKey: true}, {defaultPrevented: true}])
+    assert.equal(await click(anchor, options), false);
+  assert.equal(await click(anchor), true);
+  assert.deepEqual(visits, ['next']);
+});

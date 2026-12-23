@@ -1,6 +1,6 @@
 # Data format
 
-The upstream taxonomy namespace remains `v1`; `0.1.0-rc.7` identifies this local release candidate (the published release tag remains `0.1.0-rc.1`), not a change to the taxonomy schema.
+The upstream taxonomy namespace remains `v1`; `0.1.0-rc.8` identifies this local release candidate (the published release tag remains `0.1.0-rc.1`), not a change to the taxonomy schema.
 
 - `data/topics.json`: stable topic IDs, mastery claims, observable evidence, parent prompts and generated age/standard compatibility fields.
 - `data/dependencies.json`: prerequisite edges; `topicId` depends on `prerequisiteId`, with hard/soft strength and rationale.

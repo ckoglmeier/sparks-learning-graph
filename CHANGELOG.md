@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.8 — local candidate prepared 22 December 2026
+
+Only topic links switch guides. Print, Share and ordinary links now keep their own actions. Share resolves relative links to complete URLs for the selected activity.
+
 ## 0.1.0-rc.7 — local candidate prepared 22 December 2026
 
 The first page is now a learner response sheet for a guided activity. An adult introduces the selected task using the full instructions on the following pages. Those pages include the original steps, assessment questions, prompts and prediction guidance, including in print. Air Resistance & Friction has four distinct questions. Existing activity IDs stay reserved even when an unrelated integer in a reference record exceeds Python’s conversion limit.

@@ -348,12 +348,13 @@ make makes made idea ideas`.split(/\s+/));
   function bindGuide(container, { onActivity, onTopic } = {}) {
     container.addEventListener('change', (e) => { if (e.target.matches('[data-activity]')) onActivity?.(e.target.value); });
     container.addEventListener('click', async (e) => {
-      const t = e.target.closest('[data-topic]');
-      if (t && onTopic && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onTopic(t.dataset.topic); return; }
+      // The guide container also carries data-topic. Only intercept its topic links.
+      const t = e.target.closest('a[data-topic]');
+      if (t && onTopic && !e.defaultPrevented && e.button === 0 && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onTopic(t.dataset.topic); return; }
       if (e.target.closest('[data-guide-print]')) { window.print(); return; }
       const share = e.target.closest('[data-guide-share]');
       if (share) {
-        const url = share.dataset.url || location.href, status = container.querySelector('.sg-status');
+        const url = new URL(share.dataset.url || location.href, document.baseURI).href, status = container.querySelector('.sg-status');
         const title = container.querySelector('.sg-title')?.textContent || document.title;
         try {
           if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title, url }); return; }
